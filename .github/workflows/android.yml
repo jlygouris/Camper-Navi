@@ -1,0 +1,18 @@
+name: Android APK
+on:
+  push:
+    paths: [index.html, android.sh, .github/workflows/android.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android.sh
+      - run: |
+          gh release delete test -y --cleanup-tag || true
+          gh release create test camper.apk --prerelease --title "Δοκιμαστικό APK" --notes "Μόνο για δοκιμή"
+        env:
+          GH_TOKEN: ${{ github.token }}
