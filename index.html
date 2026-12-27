@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#00623a">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAENUlEQVR4Xu3d0W0bMRCEYSlIVXE3cQmuIyW4HKctB4YAPziirNWRuzPL/3u3jjxMhhvlfDmffv86Adf84LZghHCAcCCO5gDNgTiaAzQH4mgO0ByIozlAcyCO5gDNgTiaAzQH4mgO0ByIozlAcyCO5gDNgTiaAzQH4mgO0ByIozlAcyCO5gDNgTiaAzQH4mgO0ByI+xn/kZneX/7O/LiOzn/KXr10rnrtE7EIKYlIzcxBMqJK7lhBOEr22UD+fcsOR/4OO0m+e9nhgJHUcCQHv6XMe5gaDnghHOAbUsTRHKA5EEdzgOZAHM0BmgNxNAdoDsTRHNBojpLHmZrJvIc0BzSa43RKDX4/mbVxOlU0R/IO28i/bzXHSv4+3ZXcsbJfTbjIfK7JVEksLorDsdT769vo88/PT6FLT/woIzXHCizsGI5obXwUbLBpetgxHLgT4cBQ23DcGCHnSrtQvrbhwHHbhePh0fLhH/S1XThwv57hSJ4Dki+Xpmc4MMVe4Tg4Nxz8cTt7hQMhDcNRMgGUXHS1huHALMXvIc10Y2K4+ljJ1Qcpzs9PLUviKpoDQ4QD24SjsPMLL70IzYFtmmNk4vdXEz9KHM2BPZqj/NQvX8BcNAf2aI6EgeNik7GD5sAGzSFy3ossYwqaAxs0R9rAsc/YQXNgaKN/sr+h8DUHypo0h9QYKLWYI5qEAys0D8fSb6uWfriC5uHAER3CIXjGCy7pAR3CgUU6hyNhJki4RKHO4cBBhAND9uGQHf1kF3Y/+3BgnbbhSBsV0y6Ur204cJx3OMTPdfHlfcs7HFiqZziS54Dky6XpGQ5MYRwOixPdYpEjPCb44f43+2zFuDlGSiaAkouu1jAcmIVwYMg1HEaDntFSv3ANBxJ0C0fhYFh46UW6hQMTWYbD7hS3W/CFZTiQo1U4yk/98gXM1SocmMsvHKbnt+Oy/cKBNH3CIXLeiyxjij7hwHSEA0Nm4XAc6z7ZLd4sHMjUJBxSY6DUYo5oEg6s4PSA8bozO+09pO+vb0a9QnOgy99WrhL8syi4pAfQHGjdHFjEpjnWTaPJjDZiEw7ksw+H7Ognu7D72YcD63iEw+icvofLdjzCgRLe4RA/18WX9y3vcGApg3C4nNAhFpsyCAeqGIfD4kS3WOSIcTiwGuGAbXNYDG6P0d8azQHb5hgxGvSMlvqF0wPG6/AG46ukjxX9U/kg8Q1KhwO1LMNhd4rbLfjCMhzIoRsO8fN4FuVt6oYD5fzCYXp+Oy7bLxxIQzgwJBoO5TFtOtnNioYDCszC4TjWfbJbvFk4kEkxHLJn8DqaW1YMB0Q4hcPuzP6f1xacwoFkhAM+X4JpjmYJBDdOc8CnOUa8RrkbjDZCc8CkOQTP3Uxq26c5YNIc7QeOC5exg+bAkNCvQxaeuGn/38q3pP5DFpoDzjOHywkdYrGpfxG63RgV8Hf4AAAAAElFTkSuQmCC">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--green:#00623a;--deep:#003f25;--yellow:#ffd500;--ink:#10201a;--paper:#fff;--soft:#eaf1ed;--mute:#4d6158;--red:#c42a1c;--line:#cfdcd5;--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
 html.night{color-scheme:dark;--ink:#eef5f1;--paper:#12211a;--soft:#1e3329;--mute:#a9bdb3;--red:#ff8475;--line:#345043}
@@ -108,6 +108,10 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
 #cd .hd{position:sticky;top:-18px;background:var(--paper);margin:-18px -18px 10px;padding:14px 18px 8px;z-index:1}
 #cs{width:100%;height:52px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:18px;font-weight:600;margin-bottom:10px}#cb h3{margin:14px 0 4px;font-size:17px}#cb p{margin:0 0 6px}#cb ul{margin:4px 0 8px;padding-left:20px}#cb li{margin-bottom:5px}#cb .me2{border:2px solid var(--green);border-radius:10px;padding:10px 12px}
 
+#of{position:absolute;z-index:2;right:12px;top:calc(442px + var(--t));height:48px;background:var(--paper);font-weight:600;font-size:15px;box-shadow:0 2px 10px #0005}@media(min-width:760px){#of{top:238px}}
+@media(min-width:760px) and (orientation:landscape){#of{top:294px;height:60px;font-size:17px}}
+#od h3{margin:16px 0 2px;font-size:17px}#od p{margin:0 0 8px}#od>button,#or>button{width:100%;margin-top:0}#om2{font-weight:600;margin-top:12px!important}#opr{width:100%;height:14px;accent-color:var(--green)}ul.dl{list-style:none;margin:6px 0;padding:0}ul.dl li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}ul.dl span{flex:1;min-width:0}ul.dl small{display:block;color:var(--mute);font-size:14px}ul.dl .main{width:auto;margin:0;min-height:44px}ul.dl button{font-size:15px;padding:0 10px}
+#cd .hd,#od .hd{position:sticky;top:-18px;background:var(--paper);margin:-18px -18px 10px;padding:14px 18px 8px;z-index:1}#wr a{color:inherit}
 </style>
 </head>
 <body>
@@ -121,7 +125,7 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
   <button type="button" id="veh"><span id="vt"></span><b>Όχημα</b></button>
 </form>
 <button id="loc" aria-label="Η θέση μου"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button>
-<button id="pb">Σημεία</button><button id="mb"></button><button id="cn">Χώρες</button>
+<button id="pb">Σημεία</button><button id="mb"></button><button id="cn">Χώρες</button><button id="of" hidden>Κατέβασμα χαρτών</button>
 <section id="poi" hidden aria-label="Σημεία ενδιαφέροντος">
   <div id="pf"><div class="hd"><h2>Σημεία ενδιαφέροντος</h2><button id="px">Κλείσιμο</button></div>
     <div id="gr"></div><div id="cats"></div>
@@ -146,6 +150,14 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
   <button id="rec" hidden>Επανακέντρωση</button>
   <div id="bar"><div><span id="eta"></span><br><span id="rem" class="mute"></span></div><button id="mute" aria-pressed="false">Φωνή</button><button id="stop">Τέλος</button></div>
 </div>
+<dialog id="od"><div class="hd"><h2>Κατέβασμα χαρτών</h2><button id="ox">Κλείσιμο</button></div>
+  <p>Κατέβασε τη χώρα που θέλεις, με όλους τους δρόμους της. Μετά ο χάρτης, η αναζήτηση και ο υπολογισμός διαδρομής δουλεύουν χωρίς internet.</p>
+  <p id="om2" role="status"></p><progress id="opr" hidden></progress><button id="ocx" class="del" hidden>Ακύρωση</button>
+  <p class="mute" id="om3"></p><ul id="oc" class="dl"></ul>
+  <div id="or"><h3>Αυτή η διαδρομή</h3><p class="mute" id="orn"></p><button class="main" id="orb">Αποθήκευσε τη διαδρομή</button></div>
+  <h3>Αποθηκευμένες διαδρομές</h3><ul id="ol" class="dl"></ul><p class="mute" id="oe2">Καμία ακόμα.</p>
+  <p class="mute">Χωρίς internet η διαδρομή βγαίνει μέσα σε μία χώρα (η Ιταλία είναι σε πέντε περιοχές). Για ταξίδι που περνάει σύνορα, υπολόγισέ το με internet και αποθήκευσέ το πριν φύγεις. Θέλουν internet και η αναζήτηση οδού, ο τοπογραφικός χάρτης και ο καιρός. Κατέβαζε με Wi-Fi, γιατί τα αρχεία είναι μεγάλα.</p></dialog>
+<dialog id="wr"><h2>Πριν ξεκινήσεις</h2><p>Η εφαρμογή βοηθάει, δεν αποφασίζει. <b>Ισχύουν πάντα οι πινακίδες στον δρόμο.</b> Ύψη, πλάτη και όρια λείπουν ή είναι λάθος σε πολλούς δρόμους.</p><p>Σταμάτα πριν πειράξεις την οθόνη. Τιμές διοδίων, κανόνες χωρών και καιρός είναι ενδεικτικά.</p><p class="mute">Για να δουλέψει, στέλνει τη θέση και τον προορισμό σου στις υπηρεσίες χάρτη, διαδρομών και καιρού. Δεν κρατάμε στοιχεία σου. <a href="https://jlygouris.github.io/Camper-Navi/privacy.html" target="_blank" rel="noopener">Πολιτική απορρήτου</a></p><button class="main" id="wok">Κατάλαβα</button></dialog>
 <dialog id="cd"><div class="hd"><h2>Χώρες: διόδια και κανόνες</h2><button id="cx">Κλείσιμο</button></div><select id="cs" aria-label="Χώρα"></select><div id="cb"></div></dialog>
 <dialog id="dlg"><form id="vf" novalidate>
   <h1>Το όχημά σου</h1><p class="mute">Βάλε τις πραγματικές διαστάσεις, με κλιματιστικό, κεραία και σχάρα. Με ρυμουλκούμενο, βάλε το συνολικό μήκος.</p>
@@ -160,6 +172,7 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
   <label class="ck"><input type="checkbox" id="bg"> Προτίμηση σε μεγάλους δρόμους, αποφυγή στενών</label>
   <label class="ck"><input type="checkbox" id="up"> Αποφυγή χωματόδρομων</label>
   <p id="err" role="alert"></p><button class="main">Αποθήκευση</button>
+  <p class="mute" style="margin:12px 0 0"><a href="https://jlygouris.github.io/Camper-Navi/privacy.html" target="_blank" rel="noopener" style="color:inherit">Πολιτική απορρήτου</a> · Δεδομένα: © OpenStreetMap (ODbL), OpenFreeMap, OpenTopoMap, Valhalla/FOSSGIS, Photon, Open-Meteo</p>
 </form></dialog>
 <div id="msg" role="status" hidden></div>
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
@@ -335,15 +348,92 @@ setInterval(()=>theme(),60000);
 
 // ── Χάρτης
 let base=[],topo=store('topo')!==false,bad_=0;
-function setBase(){$('mb').textContent=topo?'Απλός χάρτης':'Τοπογραφικός';if(!map?.getLayer('topo'))return;map.setLayoutProperty('topo','visibility',topo?'visible':'none');for(const[id,v]of base)map.setLayoutProperty(id,'visibility',topo?'none':v)}
-$('mb').onclick=()=>{topo=!topo;bad_=0;store('topo',topo);setBase()};
+let net=navigator.onLine!==false;
+function setBase(){$('mb').textContent=topo?'Απλός χάρτης':'Τοπογραφικός';if(!map?.getLayer('topo'))return;map.setLayoutProperty('topo','visibility',topo&&net?'visible':'none');for(const[id,v]of base)map.setLayoutProperty(id,'visibility',topo&&net?'none':v)}
+for(const e of['online','offline'])addEventListener(e,()=>{net=e==='online';bad_=0;setBase();if(!net)say('Χωρίς internet: δείχνω τον χάρτη που έχεις κατεβάσει.',5000)});
+$('mb').onclick=()=>{if(!net)return say('Ο τοπογραφικός χάρτης χρειάζεται internet.');topo=!topo;bad_=0;store('topo',topo);setBase()};
 let map,ready=false,me=null,meMk,A={from:null,to:null,via:[]},mk={};
-const RASTER={version:8,sources:{o:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap'}},layers:[{id:'o',type:'raster',source:'o'}]};
+const RASTER={version:8,sources:{},layers:[{id:'o',type:'background',paint:{'background-color':'#e8ece6'}}]}; // χωρίς απλό χάρτη μένει μόνο ο τοπογραφικός
 const WAIT='Φορτώνει ο χάρτης…';
+
+// ── Χάρτης χωρίς internet: πλακίδια OpenFreeMap αποθηκευμένα στη συσκευή (IndexedDB)
+// Όροι OpenFreeMap: κάθε λήψη την ξεκινά ο χρήστης, έως 3.000 πλακίδια και 50 MB, έως 4 αιτήματα μαζί.
+const OFM='https://tiles.openfreemap.org',CAP=3000,MB=50e6,PAR=4;let DBP;
+const DB=()=>DBP??=new Promise((ok,no)=>{const q=indexedDB.open('camper',1);q.onupgradeneeded=()=>{for(const n of['t','p','d'])q.result.createObjectStore(n)};q.onsuccess=()=>ok(q.result);q.onerror=()=>{DBP=null;no(q.error)}});
+const tx=async(n,m,f)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction(n,m),q=f(t.objectStore(n));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error||q?.error)})};
+const dget=(n,k)=>tx(n,'readonly',o=>o.get(k)),dput=(n,k,v)=>tx(n,'readwrite',o=>{o.put(v,k)}),dkeys=n=>tx(n,'readonly',o=>o.getAllKeys());
+const pipe=async(b,S)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer());
+const pack=async b=>typeof CompressionStream==='undefined'||!b.byteLength?{b}:{z:1,b:await pipe(b,new CompressionStream('gzip'))},unpack=async v=>v.z?pipe(v.b,new DecompressionStream('gzip')):v.b;
+let TPL;const tpl=()=>TPL??=fetch(OFM+'/planet',{signal:AbortSignal.timeout?.(8000)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.tiles[0]).catch(e=>{TPL=null;throw e});
+function offStyle(j){j=structuredClone(j);for(const k in j.sources){const q=j.sources[k];if(q.type==='vector'&&/openfreemap\.org\/planet/.test(q.url||'')){delete q.url;Object.assign(q,{tiles:['off://v/{z}/{x}/{y}'],minzoom:0,maxzoom:14,attribution:'© <a href="https://openfreemap.org">OpenFreeMap</a> © OpenMapTiles © OpenStreetMap'})}}
+  if(j.glyphs?.startsWith(OFM))j.glyphs='off://g'+j.glyphs.slice(OFM.length);if(typeof j.sprite==='string'&&j.sprite.startsWith(OFM))j.sprite='off://g'+j.sprite.slice(OFM.length);return j}
+const offUrl=async k=>k.startsWith('v/')?(await tpl()).replace('{z}/{x}/{y}',k.slice(2)):OFM+k.slice(1);
+async function grab(k,sg){const x=await fetch(await offUrl(k),{signal:sg});if(x.status===204||x.status===404&&k[0]==='v')return new Uint8Array();if(!x.ok)throw Error('HTTP '+x.status);return new Uint8Array(await x.arrayBuffer())}
+async function offGet(q,ac){const k=decodeURI(q.url.slice(6));let v;try{v=await dget('t',k)}catch{}
+  if(!v&&k[0]==='v'&&NMP.length)v=await local(k,!net);if(!v&&!net&&k[0]==='v')v={b:new Uint8Array()};
+  if(!v){if(!net)throw Error('off');try{v={b:await grab(k,ac?.signal)}}catch(e){if(ac?.signal?.aborted)throw e;v=k[0]==='v'&&NMP.length?await local(k,true):null;if(!v)throw e}}const b=await unpack(v);return{data:q.type==='json'?JSON.parse(new TextDecoder().decode(b)):b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}
+// Χάρτες χωρών: ολόκληρη χώρα σε ένα αρχείο, που το κατεβάζει και το διαβάζει η εφαρμογή Android
+let NMP=[],RT=[],MF=null;const NAT=()=>{try{return JSON.parse(APP.mapList())}catch{return{maps:[]}}};
+const natRef=()=>{if(!APP?.mapList)return;const M=NAT().maps.filter(m=>!m.part);NMP=[...new Set(M.filter(m=>!m.r).map(m=>m.k))];RT=APP.ask?M.filter(m=>m.r).map(m=>m.k):[]};
+async function local(k,any){const[,z,x,y]=k.split('/').map(Number),q=(X,Y)=>[X/2**z*360-180,Math.atan(Math.sinh(Math.PI*(1-2*Y/2**z)))/rad],C_=landAt(q(x+.5,y+.5));
+  const own=NMP.filter(c=>c.slice(0,2)===C_);if(!any&&(z<10||own.length!==1||own[0].length>2||[[0,0],[1,0],[0,1],[1,1]].some(([a,b])=>landAt(q(x+a,y+b))!==C_)))return null; // με internet: μόνο στο εσωτερικό χώρας, για να μη λείπει η άλλη πλευρά των συνόρων
+  for(const c of any?[...own,...NMP.filter(c=>!own.includes(c))]:own){try{const u=await fetch(`/maps/${c}/${z}/${x}/${y}`);if(!u.ok)continue;const b=new Uint8Array(await u.arrayBuffer());if(b.length)return{z:b[0]===31&&b[1]===139,b}}catch{}}return null}
+const tx_=(lo,z)=>(lo+180)/360*2**z,ty_=(la,z)=>{const q=Math.sin(la*rad);return(.5-Math.log((1+q)/(1-q))/(4*Math.PI))*2**z};
+function boxTiles(b,z0,z1){const K=[];for(let z=z0;z<=z1;z++){const n=2**z-1,c=(v)=>Math.max(0,Math.min(n,Math.floor(v)));for(let x=c(tx_(b[0],z));x<=c(tx_(b[2],z));x++)for(let y=c(ty_(b[3],z));y<=c(ty_(b[1],z));y++)K.push(`v/${z}/${x}/${y}`)}return K}
+function fitBox(b){for(let z=14;z>=8;z--){const K=boxTiles(b,0,z);if(K.length<=CAP-60)return{K,z}}return null}
+function routeTiles(R){const mk=(zm,near)=>{const S=new Set();for(const r of R){let nx=0;for(let i=1;i<r.c.length;i++){if(r.cum[i]<nx&&i<r.c.length-1)continue;const a=r.c[i-1],b=r.c[i],n=Math.max(1,Math.ceil((r.cum[i]-r.cum[i-1])/600));nx=r.cum[i]+300;for(let k=0;k<=n;k++){const lo=a[0]+(b[0]-a[0])*k/n,la=a[1]+(b[1]-a[1])*k/n;for(let z=0;z<=zm;z++){const x=Math.floor(tx_(lo,z)),y=Math.floor(ty_(la,z)),w=z>=13?near:1;for(let d=-w;d<=w;d++)for(let e=-w;e<=w;e++){const X=x+d,Y=y+e,m=2**z;if(X>=0&&Y>=0&&X<m&&Y<m)S.add(`v/${z}/${X}/${Y}`)}}}}}return[...S]};
+  for(const[z,w]of[[14,1],[14,0],[13,1],[13,0],[12,1],[11,1]]){const K=mk(z,w);if(K.length<=CAP-60)return{K,z}}return null}
+async function baseFiles(){const st=JSON.parse(localStorage.getItem('style')||'null');if(!st)throw Error('Άνοιξε πρώτα μία φορά τον χάρτη με internet.');const F=new Set();for(const l of st.layers){const f=l.layout?.['text-font'];if(Array.isArray(f)&&f.every(x=>typeof x==='string'))F.add(f.join(','))}F.add('Noto Sans Regular');
+  const G=[],g=st.glyphs.slice(OFM.length),s_=st.sprite.slice(OFM.length);for(const f of F)for(const n of[0,256,768,1024,8192])G.push('g'+g.replace('{fontstack}',f).replace('{range}',`${n}-${n+255}`));for(const e of['.json','.png','@2x.json','@2x.png'])G.push('g'+s_+e);return G}
+let dl=null;
+const MNAME=k=>({GR:'Ελλάδα','IT-NO':'Ιταλία, βορειοδυτικά','IT-NE':'Ιταλία, βορειοανατολικά','IT-C':'Ιταλία, κέντρο','IT-S':'Ιταλία, νότος','IT-I':'Ιταλία, Σικελία και Σαρδηνία'})[k]||LAND[k]?.n||k;
+async function manifest(){for(const u of['https://raw.githubusercontent.com/jlygouris/Camper-Navi/maps/maps.json','https://cdn.jsdelivr.net/gh/jlygouris/Camper-Navi@maps/maps.json']){try{const x=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout?.(12000)});if(x.ok){const j=await x.json();store('maps',j);return j}}catch{}}return store('maps')}
+const baseK=()=>[...new Set([...boxTiles([-11,34,45,60],0,6),...boxTiles([13,34,30,49],7,7)])];
+let mpT=0,want=null;
+async function getMap(k){const m=MF?.[k];if(!m)return;const M=$('om2');if(dl)return;
+  if(!(await dget('p','base').catch(()=>null))){want=k;await download('Βασικός χάρτης Ευρώπης',baseK(),{id:'base',base:1});if(!(await dget('p','base').catch(()=>null)))return}
+  placeFile(k,true);if(!APP.mapGet(k,m.d,m.s,m.r||0))M.textContent='Κατεβαίνει ήδη άλλος χάρτης. Περίμενε να τελειώσει ή πάτησε «Παύση».';else{M.textContent='';if(k==='GR')poiAll()}want=null;watch()}
+async function poiAll(){for(const k of Object.keys(CAT))await poiFile(k,true)}
+function watch(){clearInterval(mpT);maps();mpT=setInterval(()=>{const c=maps();if(!$('od').open&&!c)clearInterval(mpT)},1000)}
+let was='';
+function maps(){const S=NAT(),L=$('oc'),mb=x=>x>=1e9?fm(x/1e9,1)+' GB':fm(x/1e6,0)+' MB';
+  if(was&&was!==S.cur){natRef();if(map&&!net)for(const id in map.getStyle().sources)if(map.getStyle().sources[id].tiles?.[0]?.startsWith('off:'))map.getSource(id).setTiles(['off://v/{z}/{x}/{y}']);if(!S.err&&NMP.includes(was)){$('om2').textContent=`Έτοιμο: ${MNAME(was)}. ${RT.includes(was)?'Χάρτης και διαδρομές δουλεύουν':'Ο χάρτης δουλεύει'} και χωρίς internet.`;if(!$('od').open)say($('om2').textContent,5000)}}if(S.err)$('om2').textContent=S.err;was=S.cur;
+  if(!$('od').open)return S.cur;
+  const have=new Map(),part=new Map(),road=new Map();for(const m of S.maps)(m.part?part:m.r?road:have).set(m.k,m);const all=f=>f.s+(f.r||0),lack=k=>have.has(k)&&MF?.[k]?.r&&!road.has(k);
+  const K=[...new Set([...Object.keys(MF||{}),...have.keys(),...part.keys()])],w=k=>k==='GR'?0:have.has(k)||part.has(k)?1:AB.includes(k.slice(0,2))?2:3;K.sort((a,b)=>w(a)-w(b)||MNAME(a).localeCompare(MNAME(b),'el'));
+  const sig=JSON.stringify([K.map(k=>[k,have.get(k)?.d,road.get(k)?.d,part.has(k),MF?.[k]?.d]),S.cur]);
+  if(L.dataset.s!==sig){L.dataset.s=sig;L.replaceChildren(...K.map(k=>{const li=document.createElement('li'),d=document.createElement('span'),m=document.createElement('small'),h=have.get(k),q=part.get(k),f=MF?.[k];d.append(MNAME(k),m);li.dataset.k=k;li.append(d);
+      const B=(t,c,fn)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>fn(b);li.append(b)};
+      m.textContent=h?road.has(k)?`Στη συσκευή · ${mb(h.s+road.get(k).s)}`:`Μόνο ο χάρτης · ${mb(h.s)}`:f?mb(all(f)):'';
+      if(S.cur===k)B('Παύση','',()=>{APP.mapPause()});else if(f&&(q||!h||h.d<f.d||lack(k)||road.has(k)&&f.r&&road.get(k).d<f.d))B(q||lack(k)?'Συνέχεια':h?'Ενημέρωση':'Κατέβασμα',h&&!lack(k)?'':'main',()=>getMap(k));
+      if((h||q)&&S.cur!==k)B('Διαγραφή','',b=>{if(!b.dataset.y){b.dataset.y=1;b.textContent='Σίγουρα;';return}APP.mapDel(k);natRef();maps()});return li}))}
+  if(S.cur){const e=L.querySelector(`[data-k="${S.cur}"] small`);if(e)e.textContent=`Κατεβαίνει: ${mb(S.done)} από ${mb(S.total)} (${Math.floor(100*S.done/Math.max(1,S.total))}%)`}
+  return S.cur}
+async function download(name,K,meta){if(dl)return;const ac=new AbortController();dl=ac;const bar=$('opr'),M=$('om2');$('ocx').hidden=false;bar.hidden=false;bar.value=0;let done=0,bytes=0,miss=0,stop='';
+  try{await navigator.storage?.persist?.().catch(()=>{});const A_=[...new Set([...await baseFiles(),...K])];if(A_.length>CAP)throw Error('Η περιοχή είναι πολύ μεγάλη.');bar.max=A_.length;const have=new Set(await dkeys('t')),Q=[...A_],ok=[];
+    await tpl();const work=async()=>{while(Q.length&&!stop&&!ac.signal.aborted){const k=Q.shift();let v;if(!have.has(k)){for(let i=0;i<3&&!v;i++){try{v=await pack(await grab(k,AbortSignal.any?AbortSignal.any([ac.signal,AbortSignal.timeout(20000)]):ac.signal))}catch{if(ac.signal.aborted)return;await wait(500*(i+1))}}
+          if(!v){if(++miss>25&&miss>done*.2){stop='Η λήψη σταμάτησε: το δίκτυο ή η υπηρεσία χάρτη δεν απαντά.';return}continue}bytes+=v.b.byteLength;v.s=v.b.byteLength;try{await dput('t',k,v)}catch{stop='Δεν υπάρχει αρκετός χώρος στη συσκευή.';return}if(bytes>MB-1e6)stop='full'}
+        ok.push(k);done++;bar.value=done;M.textContent=`Κατεβαίνει: ${done} από ${A_.length} κομμάτια, ${fm(bytes/1e6,1)} MB`}};
+    await Promise.all(Array.from({length:PAR},work));
+    const part=stop==='full'||ac.signal.aborted||!!stop,id='p'+Date.now();if(ok.length&&(!part||stop==='full'||meta?.route)&&!(meta?.base&&miss>A_.length*.1)){await dput('p',meta?.id||id,{id,name,t:Date.now(),K:ok,b:bytes,part:part||miss>0,...meta})}else if(part)await sweep();
+    M.textContent=ac.signal.aborted?'Η λήψη ακυρώθηκε.':stop==='full'?'Έφτασε το όριο των 50 MB ανά λήψη. Κράτησα ό,τι κατέβηκε: για το υπόλοιπο κατέβασε μικρότερη περιοχή.':stop||(miss?`Έτοιμο, αλλά έλειψαν ${miss} κομμάτια. Πάτησε ξανά για να συμπληρωθούν.`:`Έτοιμο: ${name}, ${fm(bytes/1e6,1)} MB.`)}
+  catch(e){M.textContent=e?.name==='AbortError'?'Η λήψη ακυρώθηκε.':e?.message||'Δεν υπάρχει σύνδεση για τη λήψη.'}finally{dl=null;bar.hidden=true;$('ocx').hidden=true;packs()}}
+async function sweep(){const P=await tx('p','readonly',o=>o.getAll()),S=new Set(P.flatMap(p=>p.K));const all=await dkeys('t');await tx('t','readwrite',o=>{for(const k of all)if(!S.has(k))o.delete(k)})}
+async function packs(){const L=$('ol');let P=[];try{P=await tx('p','readonly',o=>o.getAll())}catch{}P=P.filter(p=>p.route).sort((a,b)=>b.t-a.t);L.replaceChildren(...P.map(p=>{const li=document.createElement('li'),d=document.createElement('span'),m=document.createElement('small'),x=document.createElement('button');m.textContent=`${new Date(p.t).toLocaleDateString('el-GR')} · ${fm(p.b/1e6,1)} MB${p.part?' · όχι πλήρες':''}`;d.append(p.name,m);li.append(d);
+    if(p.route){const o=document.createElement('button');o.className='main';o.textContent='Άνοιγμα';o.onclick=()=>openRoute(p);li.append(o)}
+    x.textContent='Διαγραφή';x.onclick=async()=>{if(!x.dataset.y){x.dataset.y=1;x.textContent='Σίγουρα;';return}await tx('p','readwrite',o=>{o.delete(p.id)});await sweep();packs()};li.append(x);return li}));$('oe2').hidden=!!P.length}
+function openRoute(p){const q=p.route;job++;usedOff=false;A.from=q.from;A.to=q.to;A.via=q.via;$('from').value=q.from?.n||'';$('to').value=q.to.n;O=q.O;O.freeOk=true;sel=q.sel;mini(false);drawVia();$('od').close();clearHere();panel();show();fit();abroad();if(net)weather();else $('wx').hidden=true;say('Η αποθηκευμένη διαδρομή άνοιξε. Οι διαστάσεις είναι αυτές που είχες τότε.',5000)}
+function openOff(){const r=O[sel],all=r&&[landAt(r.c[0]),...lands(r)].filter(Boolean).every(k=>NMP.includes(k)),q=r&&(all?{K:[],z:14}:routeTiles([r]));
+  $('or').hidden=!r;$('orn').textContent=all?'Έχεις τον χάρτη της χώρας: αποθηκεύονται μόνο οι οδηγίες.':q?'Αποθηκεύονται οι οδηγίες και ο χάρτης γύρω από τη διαδρομή.':'Η διαδρομή είναι πολύ μεγάλη. Κατέβασε πρώτα τους χάρτες των χωρών.';$('orb').disabled=!q;
+  $('orb').onclick=()=>{const D=structuredClone({fast:O.fast,by:O.by,free:O.free});download(`${A.from?.n||'Η θέση μου'} → ${A.to.n}`,q.K,{route:{from:A.from,to:A.to,via:A.via,O:D,sel}})};
+  if(!$('od').open)$('od').showModal();packs();const M=$('om3');M.textContent='Φέρνω τη λίστα…';MF=store('maps');watch();manifest().then(j=>{MF=j;M.textContent=j?net?'':'Χωρίς internet: μπορείς να ανοίξεις μόνο ό,τι έχεις κατεβάσει.':net?'Η λίστα χαρτών δεν υπάρχει ακόμα στο GitHub.':'Χρειάζεται internet για να κατεβάσεις χάρτες.';maps()})}
+$('of').onclick=openOff;$('ox').onclick=()=>$('od').close();$('ocx').onclick=()=>dl?.abort();
+
 async function initMap(){
   let style=RASTER,vec=false,old=null;try{old=JSON.parse(localStorage.getItem('style'))}catch{}
   const get=fetch('https://tiles.openfreemap.org/styles/liberty',{signal:AbortSignal.timeout?.(6000)}).then(r=>r.ok?r.json():null).then(j=>{if(j?.layers)try{localStorage.setItem('style',JSON.stringify(j))}catch{}return j?.layers?j:null}).catch(()=>null);
-  const got=old?.layers?old:await get;if(got){style=got;vec=true}
+  const got=old?.layers?old:await get;if(got){style=offStyle(got);vec=true}
+  maplibregl.addProtocol('off',offGet);
   map=new maplibregl.Map({container:'map',style,center:[23.2,38.9],zoom:6,attributionControl:{compact:true}});
   let seen=0;const first=e=>{if(!e.tile||seen)return;seen=1;map.off('data',first);if($('msg').textContent===WAIT)$('msg').hidden=true};map.on('data',first);setTimeout(()=>{if(!seen&&$('msg').hidden)say(WAIT,15000)},3200);
   map.once('style.load',()=>{
@@ -375,17 +465,29 @@ $('loc').onclick=async()=>{try{me=await geo();putMe(me);map.flyTo({center:me,zoo
 
 // ── Αναζήτηση
 let st,sq=0,field='to';
+const PLB='https://raw.githubusercontent.com/jlygouris/Camper-Navi/maps/places/',PLC=new Map(),PLN=['Πόλη','Κωμόπολη','Χωριό','Οικισμός','Τοποθεσία','Νησί'];
+async function placeFile(k,fresh){if(PLC.has(k)&&!fresh)return PLC.get(k);let v;try{v=await dget('d','pl-'+k)}catch{}
+  if((!v||fresh)&&net)try{const x=await fetch(PLB+k+'.json',{signal:AbortSignal.timeout?.(30000)});if(x.ok){v=await x.json();await dput('d','pl-'+k,v).catch(()=>{})}}catch{}
+  if(v)PLC.set(k,v);return v||[]}
+const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
+async function offFind(q,b){const t=nrm(q).trim(),W=t.split(/\s+/),R=[],seen=new Set();
+  const add=(names,s,c,w)=>{let m=9;for(const n of names){const x=nrm(n);if(!W.every(y=>x.includes(y)))continue;m=Math.min(m,x===t?0:x.startsWith(t)?1:x.split(/[\s,.-]+/).some(y=>y.startsWith(W[0]))?2:3)}if(m===9)return;const k=names[0]+c.map(x=>x.toFixed(2));if(seen.has(k))return;seen.add(k);R.push({n:names[0],s,c,o:m*10+w,d:dist(c,b)})};
+  for(const p of mine)add([p.n],'Δικό μου σημείο',p.c,0);
+  for(const k of NMP)for(const p of await placeFile(k))add(p.slice(3),PLN[p[2]]+', '+MNAME(k),[p[0],p[1]],p[2]===5?1:p[2]);
+  if(NMP.includes('GR'))for(const k of Object.keys(CAT))for(const p of await poiFile(k)||[])if(p[2].name)add([p[2]['name:el']||p[2].name,p[2].name],CAT[k][0],[p[0],p[1]],4);
+  return R.sort((a,b)=>a.o-b.o||a.d-b.d).slice(0,8)}
 async function find(q,enter){
   const c=q.match(/^\s*(-?\d+[.]\d+)\s*[, ]\s*(-?\d+[.]\d+)\s*$/);if(c)return[{n:q.trim(),s:'Συντεταγμένες',c:[+c[2],+c[1]]}];
   const b=me||(map?map.getCenter().toArray():[23.7,38]);
-  try{const r=await fetch(`https://photon.komoot.io/api/?limit=6&lat=${b[1].toFixed(2)}&lon=${b[0].toFixed(2)}&q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;
+  if(!net&&APP?.ask)return offFind(q,b);
+  try{const r=await fetch(`https://photon.komoot.io/api/?limit=6&lat=${b[1].toFixed(2)}&lon=${b[0].toFixed(2)}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout?.(8000)});if(!r.ok)throw 0;
     return(await r.json()).features.map(f=>{const p=f.properties;return{n:p.name||[p.street,p.housenumber].filter(Boolean).join(' '),s:[p.name&&p.street,p.city||p.county,p.state,p.country].filter(Boolean).join(', '),c:f.geometry.coordinates}})}
-  catch{if(!enter)return null; // το Nominatim δεν επιτρέπει αυτόματη συμπλήρωση: μόνο με Enter
+  catch{if(NMP.length){const L=await offFind(q,b);if(L.length)return L}if(!enter)return null; // το Nominatim δεν επιτρέπει αυτόματη συμπλήρωση: μόνο με Enter
     const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=el&q='+encodeURIComponent(q));if(!r.ok)throw Error();
     return(await r.json()).map(x=>({n:x.name||x.display_name.split(',')[0],s:x.display_name,c:[+x.lon,+x.lat]}))}}
 async function search(k,enter){field=k;const q=$(k).value.trim(),id=++sq,H=$('hits');if(q.length<3){H.hidden=true;return}
   let r;try{r=await find(q,enter)}catch{r='x'}if(id!==sq)return;H.replaceChildren();H.hidden=false;
-  if(!r||r==='x'||!r.length){const p=document.createElement('p');p.textContent=!r?'Πάτησε «Αναζήτηση» στο πληκτρολόγιο.':r==='x'?'Η αναζήτηση δεν απαντά. Κράτα πατημένο ένα σημείο στον χάρτη για να το βάλεις προορισμό.':'Δεν βρέθηκε. Δοκίμασε και το όνομα της πόλης.';H.append(p);return}
+  if(!r||r==='x'||!r.length){const p=document.createElement('p');p.textContent=!r?'Πάτησε «Αναζήτηση» στο πληκτρολόγιο.':r==='x'?'Η αναζήτηση δεν απαντά. Κράτα πατημένο ένα σημείο στον χάρτη για να το βάλεις προορισμό.':!net&&NMP.length?'Δεν βρέθηκε. Χωρίς internet βρίσκω πόλεις, χωριά και σημεία, όχι οδούς.':'Δεν βρέθηκε. Δοκίμασε και το όνομα της πόλης.';H.append(p);return}
   for(const x of r){const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.append(x.n,document.createElement('br'),s);s.textContent=x.s;b.onclick=()=>pick(k,x);H.append(b)}}
 for(const k of['from','to']){$(k).oninput=()=>{A[k]=null;clearTimeout(st);st=setTimeout(()=>search(k),450)};$(k).onfocus=e=>e.target.select();$(k).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(st);search(k,true)}}}
 $('top').onsubmit=e=>e.preventDefault();
@@ -403,6 +505,12 @@ async function route(from,to,ex=[],o={}){
   const X=[...ex,...HX];for(let n=0;n<6;n++){const r=await route1(from,to,X,o);const hit=mine.filter(p=>blocks(p)&&!X.some(x=>x.id===p.id)&&dist(p.c,from)>30&&dist(p.c,to)>30&&snap(r,p.c,0,true).d<15);
     if(!hit.length)return r;for(const p of hit)X.push({c:p.c,r:15,id:p.id})}
   const e=Error('Δεν βρέθηκε δρόμος που να αποφεύγει τα εμπόδιά σου.');e.none=true;throw e}
+// Υπολογισμός στη συσκευή (Android): η ίδια μηχανή με τον διακομιστή, πάνω στους δρόμους της χώρας που έχει κατέβει
+let down=0,usedOff=false;
+async function offAsk(kind,q,P){const L=P.map(p=>landAt(p)),hit=k=>L.filter(x=>x===k.slice(0,2)).length;
+  for(const k of[...RT].sort((a,b)=>hit(b)-hit(a))){const j=await(await fetch('/off/'+APP.ask(kind,k,JSON.stringify(q)))).json();if(!j.off_error)return j;
+    const e=+(/code=(\d+)/.exec(j.off_error)?.[1]||0);if(e===171)continue;if(e===442||e===170)return{};throw Error('Ο υπολογισμός στη συσκευή απέτυχε. Διάγραψε τη χώρα και κατέβασέ την ξανά.')}
+  return null}
 async function route1(from,to,ex=[],o={}){
   const g=V.mg?.1:0,T={height:+(V.h+g).toFixed(2),width:+(V.w+g).toFixed(2),length:V.l,weight:V.m,axle_count:V.ax,use_tracks:0,top_speed:V.vx||(V.m>3.5?80:110),...o};
   if(V.m<=3.5)T.hgv_no_access_penalty=30;   // έως 3,5 t οι απαγορεύσεις φορτηγών δεν μας αφορούν, οι διαστάσεις ναι
@@ -412,10 +520,13 @@ async function route1(from,to,ex=[],o={}){
   const e={lat:to[1],lon:to[0]};if(to[2]!=null){e.heading=Math.round(to[2])%360;e.heading_tolerance=60}
   const q={locations:[s,e],costing:'truck',costing_options:{truck:T},format:'osrm',language:'el-GR',banner_instructions:false,voice_instructions:false,filters:{attributes:['shape_attributes.speed_limit'],action:'include'}};
   if(ex.length)q.exclude_polygons=ex.map(e=>box(e.c,e.r));
-  const w=last+1100-Date.now();if(w>0)await wait(w);last=Date.now();
-  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);let r,j;
-  try{r=await fetch(API+'?json='+encodeURIComponent(JSON.stringify(q)),{signal:ac.signal});j=await r.json()}catch{throw Error(navigator.onLine===false?'Δεν υπάρχει σύνδεση στο διαδίκτυο.':'Ο διακομιστής διαδρομών δεν απαντά. Δοκίμασε σε λίγο.')}finally{clearTimeout(tm)}
-  if(r.status===429)throw Error('Πολλά αιτήματα στον διακομιστή. Δοκίμασε σε ένα λεπτό.');
+  const dev=async()=>{if(!RT.length)return null;const j=await offAsk('route',{...q,locations:q.locations.map(l=>({...l,search_cutoff:3000}))},[from,to]);if(j)usedOff=true;return j};
+  let j=!net||Date.now()<down?await dev():null;
+  if(!j&&!net){const e=Error(RT.length?'Χωρίς internet, αφετηρία και προορισμός πρέπει να είναι στην ίδια χώρα (ή περιοχή) που έχεις κατεβάσει.':APP?.ask?'Χωρίς internet. Για να βγάζω διαδρομές, κατέβασε πρώτα τη χώρα από το «Κατέβασμα χαρτών».':'Δεν υπάρχει σύνδεση στο διαδίκτυο.');e.off=true;throw e}
+  if(!j){const w=last+1100-Date.now();if(w>0)await wait(w);last=Date.now();
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),RT.length?20000:45000);let c=0;
+    try{const r=await fetch(API+'?json='+encodeURIComponent(JSON.stringify(q)),{signal:ac.signal});c=r.status;if(c===429||c>=500)throw 0;j=await r.json()}
+    catch{down=Date.now()+60000;j=await dev();if(!j)throw Error(c===429?'Πολλά αιτήματα στον διακομιστή. Δοκίμασε σε ένα λεπτό.':'Ο διακομιστής διαδρομών δεν απαντά. Δοκίμασε σε λίγο.')}finally{clearTimeout(tm)}}
   if(!j.routes?.length){const e=Error('Δεν βρέθηκε δρόμος που να χωράει το όχημα ως εκεί.');e.none=true;throw e}
   return parse(j.routes[0])}
 function parse(r){
@@ -484,7 +595,7 @@ async function freeBest(live){
   try{const L=[];for(const[i,g]of O.legs.entries()){const x=await freeLeg(g,live);if(!live())return;if(!x&&!O.freeL)return;const y=O.freeL?.[i],z=y&&!y.tolls.length?y:null;const m=!x?z:!z||x.s<z.s?x:z;if(!m)return;L.push(m)}
     const o=chain(L,A.via);if(!O.free||o.s<O.free.s-1){O.free=o;if(sel==='free'){clearHere();show()}}}catch{}
   finally{if(live()){O.freeOk=true;panel()}}}
-function refine(id){if(!O.fast?.tolls.length||O.freeOk)return;if(O.fast.tolls.length>20){O.freeOk=true;return panel()} // πολύ μεγάλο ταξίδι: θα έφευγαν δεκάδες αιτήματα
+function refine(id){if(!O.fast?.tolls.length||O.freeOk)return;if(O.fast.tolls.length>20&&!usedOff){O.freeOk=true;return panel()} // πολύ μεγάλο ταξίδι: θα έφευγαν δεκάδες αιτήματα
   freeBest(()=>id===job&&!N)}
 // Στάσεις: κάθε κομμάτι μέχρι την επόμενη στάση δρομολογείται χωριστά
 async function legs(f,via,o,live){const P=[f,...via.map(v=>v.c),A.to.c],G=[];for(let i=1;i<P.length;i++){G.push(await route(P[i-1],P[i],[],o));if(!live())return null}return G}
@@ -496,7 +607,7 @@ let O={},sel='by',job=0;
 async function plan(){
   const id=++job,live=()=>id===job;if(!A.to)return;
   let f=A.from?.c;if(!f){if($('from').value.trim()){say('Διάλεξε αφετηρία από τη λίστα.');return}try{say('Βρίσκω τη θέση σου…',0);f=me=await geo();putMe(f)}catch(e){say(e.message,8000);$('from').focus();return}}
-  A.f=f;O={};LC=new Map();clearHere();mini(false);const tk_=A.to.c.join();if(HX.to!==tk_){HX=[];HX.to=tk_}$('sheet').hidden=true;$('poi').hidden=true;
+  A.f=f;O={};usedOff=false;LC=new Map();clearHere();mini(false);const tk_=A.to.c.join();if(HX.to!==tk_){HX=[];HX.to=tk_}$('sheet').hidden=true;$('poi').hidden=true;
   try{say('Υπολογίζω διαδρομή για το όχημά σου…',0);const G=await legs(f,A.via,{},live);if(!G||!live())return;const a=O.fast=chain(G,A.via);O.legs=G;
     if(a.tolls.some(bad)){say('Ψάχνω παράκαμψη για τα ακριβά διόδια…',0);await mkBy(live);if(!live())return}else sel='fast';
     if(a.tolls.length){say('Ελέγχω και διαδρομή χωρίς διόδια…',0);try{const g=await legs(f,A.via,{use_tolls:0},live),z=g&&chain(g,A.via);O.freeL=g;if(z&&!z.tolls.length)O.free=z}catch{}if(!live())return}
@@ -517,7 +628,7 @@ function panel(){const T=$('opts');T.replaceChildren();
   const r=O[sel],f=O.fast;let v='';
   if(sel!=='fast'&&f){const net=f.eur-r.eur-(fuel(r)-fuel(f)),dt=r.s-f.s;v=`Γλιτώνεις ${fm(f.eur-r.eur)} € διόδια με ${dt>=0?dur(dt)+' παραπάνω':dur(-dt)+' λιγότερο'}. `+(net>=0?`Μαζί με το καύσιμο, κερδίζεις περίπου ${fm(net)} €.`:`Με το επιπλέον καύσιμο χάνεις περίπου ${fm(-net)} €.`);if(sel==='by'&&!r.done)v+=' Για κάποιον ακριβό σταθμό δεν βρέθηκε λογική παράκαμψη.'}
   else if(!O.by)v=r.tolls.some(bad)?'Δεν βρέθηκε λογική παράκαμψη για τους ακριβούς σταθμούς.':r.tolls.length?`Κανένας σταθμός δεν φτάνει τα ${fm(V.lim)} €.`:'Η διαδρομή δεν έχει διόδια.';
-  $('verdict').textContent=v;
+  $('verdict').textContent=v+(usedOff?' Υπολογίστηκε στη συσκευή, χωρίς internet.':'');
   const L=$('tl');L.replaceChildren();
   const add=(t,off,B)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=t.n+(t.side?' (πλευρικός)':'');if(B&&B.dt!=null){const m=document.createElement('small');m.className='mute';const g=B.eur-B.dk/1e5*V.fc*V.fp;m.textContent=`παράκαμψη: ${B.dt<0?'−':'+'}${dur(Math.abs(B.dt))}, ${B.dk<0?'−':'+'}${fm(Math.abs(B.dk)/1000,1)} km, ${g>=0?'κέρδος':'ζημιά'} ${fm(Math.abs(g))} €`;s.append(document.createElement('br'),m)}const p=document.createElement('b');p.textContent=t.p==null?'άγνωστη τιμή':fm(t.p)+' €';if(t.p>=V.lim)p.className='hi';
     b.textContent=off?'Πέρνα':'Απόφυγε';b.onclick=()=>{const k=tk(t);if(off){avoid.delete(k);keep.add(k)}else{keep.delete(k);avoid.add(k)}redo()};li.append(s,p,b);L.append(li)};
@@ -536,7 +647,8 @@ function thin(P,tol){ // Douglas–Peucker σε μέτρα
 const RC=['Αυτοκινητόδρομος','Μεγάλος δρόμος','Επαρχιακός δρόμος','Μικρός τοπικός δρόμος','Δρόμος οικισμού','Πολύ μικρός δρόμος'];
 const rc=e=>/^(alley|living_street|track|driveway|parking_aisle)$/.test(e.use)?5:{motorway:0,trunk:1,primary:1,secondary:2,tertiary:2,unclassified:3,residential:4,service_other:5}[e.road_class]??3;
 const TA=['edge.road_class','edge.use','edge.unpaved','edge.length','edge.names','edge.begin_shape_index','edge.end_shape_index','edge.max_upward_grade','edge.max_downward_grade','shape'];
-async function trace(c,post){const q=JSON.stringify({encoded_polyline:enc(c),costing:'auto',shape_match:'walk_or_snap',filters:{action:'include',attributes:TA}}),u=API.replace('/route','/trace_attributes'),w=last+1100-Date.now();if(w>0)await wait(w);last=Date.now();
+async function trace(c,post){if(RT.length&&(!net||Date.now()<down)){try{const j=await offAsk('trace',{encoded_polyline:enc(c),costing:'auto',shape_match:'walk_or_snap',filters:{action:'include',attributes:TA}},[c[0],c.at(-1)]);if(j?.edges)return j}catch{}if(!net)return null}
+  const q=JSON.stringify({encoded_polyline:enc(c),costing:'auto',shape_match:'walk_or_snap',filters:{action:'include',attributes:TA}}),u=API.replace('/route','/trace_attributes'),w=last+1100-Date.now();if(w>0)await wait(w);last=Date.now();
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);try{const x=await(post?fetch(u,{method:'POST',signal:ac.signal,body:q}):fetch(u+'?json='+encodeURIComponent(q),{signal:ac.signal})),j=await x.json();return j.edges?j:null}catch{return null}finally{clearTimeout(tm)}}
 async function edges(r,live){const E=[];let post=true,lost=0,ok=0;
   const take=(j,at)=>{const P=dec(j.shape);for(const e of j.edges){const m=e.length*1000;E.push({at,m,k:e.use==='ferry'?-1:/ramp|turn_channel/.test(e.use)?0:rc(e),c:P.slice(e.begin_shape_index,e.end_shape_index+1),n:e.names?.[0]||'',un:!!e.unpaved,up:e.max_upward_grade>-90&&e.max_upward_grade<60?e.max_upward_grade:0,dn:e.max_downward_grade<90&&e.max_downward_grade>-60?-e.max_downward_grade:0});at+=m}ok++};
@@ -564,7 +676,7 @@ async function roadCheck(){const r=O[sel],M=$('hm'),id=job,live=()=>id===job&&O[
     for(const x of runs(E,e=>e.un,60,30))add(x,'Χωματόδρομος',true);
     for(const x of runs(E,e=>e.k>0&&Math.max(e.up,e.dn)>=10?Math.max(e.up,e.dn):0,150,60))add(x,`Απότομη κλίση έως ${Math.round(x.v)}%`,x.v>=15);
     const S=runs(E,e=>e.k>=2,30,40),small=S.reduce((a,x)=>a+x.to-x.at,0);let note='';
-    if(S.length){M.textContent='Ψάχνω καταχωρισμένα πλάτη δρόμων…';try{const z=await widths(S);if(!live())return;W.push(...z.W);note=z.known<small*.9?` Πλάτος υπάρχει καταχωρισμένο μόνο για ${km(z.known)} από τα ${km(small)} μικρών δρόμων.`:''}catch{if(!live())return;note=' Τα πλάτη δεν ελέγχθηκαν, γιατί η υπηρεσία σημείων δεν απάντησε.'}}
+    if(S.length){M.textContent='Ψάχνω καταχωρισμένα πλάτη δρόμων…';try{const z=await widths(S);if(!live())return;W.push(...z.W);note=z.known<small*.9?` Πλάτος υπάρχει καταχωρισμένο μόνο για ${km(z.known)} από τα ${km(small)} μικρών δρόμων.`:''}catch{if(!live())return;note=net?' Τα πλάτη δεν ελέγχθηκαν, γιατί η υπηρεσία σημείων δεν απάντησε.':' Τα πλάτη ελέγχονται μόνο με internet.'}}
     const bad=W.filter(w=>w.bad).length;M.textContent=RC.map((n,k)=>K[k]>50?`${n} ${km(K[k])}`:'').filter(Boolean).join(' · ')+'. '+(bad?`${bad} ${bad===1?'σημείο θέλει':'σημεία θέλουν'} προσοχή.`:'Δεν βρέθηκε στενό που να ξέρουμε.')+note+(E.lost>500?` Δεν ελέγχθηκαν ${km(E.lost)}.`:'');
     W.sort((a,b)=>!!b.bad-!!a.bad||a.at-b.at);for(const w of W.slice(0,30)){const li=document.createElement('li'),b=document.createElement('button'),m=document.createElement('small');b.className='t'+(w.bad?' bad':'');m.textContent=[w.n,`στο ${fm(w.at/1000,0)}ο km`,`για ${km(w.m)}`].filter(Boolean).join(' · ');b.append(w.t,m);b.onclick=()=>map?.flyTo({center:w.c,zoom:16,padding:{top:0,left:0,right:0,bottom:innerWidth<760?innerHeight*.45:0}});const a=document.createElement('button');a.textContent='Απόφυγε';a.onclick=()=>{HX.push({c:w.c,r:15});plan()};li.append(b,a);$('hw').append(li);
       if(w.bad&&map){const d=document.createElement('div');d.className='wm';d.textContent='!';d.title=w.t;hm.push(new maplibregl.Marker({element:d}).setLngLat(w.c).addTo(map))}}}
@@ -621,13 +733,13 @@ const speak=t=>{if(mute)return;if(APP)return APP.speak(t);if(!window.speechSynth
 const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(N&&!document.hidden)wake()});
 function begin(sim){const r=O[sel];if(!r)return;job++;N={r,i:0,v:0,k:1,said:{},off:0,follow:true,sim,kind:sel};
-  for(const x of['top','sheet','loc','pb','mb','cn','poi'])$(x).hidden=true;$('nav').hidden=false;$('msg').hidden=true;$('rec').hidden=true;show();wake();speak('Ξεκινάμε. '+r.steps[0].t);
+  for(const x of['top','sheet','loc','pb','mb','cn','of','poi'])$(x).hidden=true;$('nav').hidden=false;$('msg').hidden=true;$('rec').hidden=true;show();wake();speak('Ξεκινάμε. '+r.steps[0].t);
   if(sim){let d=0;N.t=setInterval(()=>{d+=sim;if(d>=N.r.len)d=N.r.len;const p=along(N.r,d);tick(p.c,p.h,22)},500)}
   else N.w=navigator.geolocation?.watchPosition(p=>{if(p.coords.accuracy<80){const f=motion(p);tick(f.c,f.h,f.v)}},e=>say(e.code===1?'Δεν έχει δοθεί άδεια τοποθεσίας.':'Χάθηκε το σήμα GPS.',6000),{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
 function motion(p){const c=[p.coords.longitude,p.coords.latitude],q=N.lp,dt=q?(p.timestamp-q.t)/1000:0;let v=p.coords.speed,h=p.coords.heading;if(h!=null&&Number.isNaN(h))h=null;
   if(q&&dt>=.5){const d=dist(q.c,c);if(v==null)v=d<3?0:Math.min(60,.5*(q.v??d/dt)+.5*d/dt);if(h==null)h=d>5?brg(q.c,c):q.h}else if(q){v??=q.v;h??=q.h}
   if(!q||dt>=.5)N.lp={c,t:p.timestamp,v,h};return{c,h:h??null,v:v||0}}
-function end(){if(!N)return;clearInterval(N.t);if(N.w!=null)navigator.geolocation.clearWatch(N.w);N=null;lock?.release?.().catch(()=>{});hush();$('nav').hidden=true;for(const x of['top','loc','pb','mb','cn'])$(x).hidden=false;$('poi').hidden=true;map?.easeTo({pitch:0,bearing:0});if(O[sel]){panel();fit();refine(job)}}
+function end(){if(!N)return;clearInterval(N.t);if(N.w!=null)navigator.geolocation.clearWatch(N.w);N=null;lock?.release?.().catch(()=>{});hush();$('nav').hidden=true;for(const x of['top','loc','pb','mb','cn'])$(x).hidden=false;$('of').hidden=!APP?.mapList;$('poi').hidden=true;map?.easeTo({pitch:0,bearing:0});if(O[sel]){panel();fit();refine(job)}}
 const along=(r,d)=>{let i=1;while(i<r.cum.length-1&&r.cum[i]<d)i++;const a=r.c[i-1],b=r.c[i],q=(d-r.cum[i-1])/(r.cum[i]-r.cum[i-1]||1);return{c:[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],h:brg(a,b)}};
 function snap(r,c,i0,all,cap=1e9){let B={d:1e9};const s=all?1:Math.max(1,i0-15),lim=all?1e9:Math.min(cap,r.cum[i0]+3000);const kx=Math.cos(c[1]*rad);
   for(let i=s;i<r.c.length&&r.cum[i-1]<lim;i++){const a=r.c[i-1],b=r.c[i],dx=(b[0]-a[0])*kx,dy=b[1]-a[1],px=(c[0]-a[0])*kx,py=c[1]-a[1],L=dx*dx+dy*dy,q=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0,p=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],d=dist(c,p);if(d<B.d)B={d,i,at:r.cum[i-1]+(r.cum[i]-r.cum[i-1])*q,c:p,h:brg(a,b)}}return B}
@@ -660,7 +772,7 @@ async function reroute(c,h){if(N.busy)return;N.busy=true;const n=N,f=[c[0],c[1],
     if(!n.add&&at>n.r.cum[n.i]+500&&at<n.r.len-1000&&Date.now()-(n.re||0)>120000){n.re=Date.now();const to=ends(n.r,at),p=n.kind==='by'?await clean(f,to,live):free?await clean(f,to,live,null,any):await route(f,to,[],o);if(p&&live())r=join([p,cut(n.r,at,n.r.len+1)])}
     if(!r&&live()){const G=await legs(f,via,o,live);if(G&&n.kind==='by'){LC=new Map();r=await byLegs(G,via,live)}else if(G&&free){const L=[];for(const g of G){const x=await around(g,live);if(!x)break;L.push(x)}if(L.length===G.length)r=chain(L,via);else if(live()){const g=await legs(f,via,{use_tolls:0},live);r=g&&chain(g,via)}}else r=G&&chain(G,via)}
     if(N!==n||!r)return;n.r=r;n.i=0;n.v=0;n.add=0;n.off=0;n.said={};if(map)map.getSource('rt').setData(line(r.c));$('msg').hidden=true}
-  catch(e){n.off=-10;say(e.message,6000)}finally{n.busy=false}}
+  catch(e){n.off=-10;if(e.off){const q=snap(n.r,c,0,true);say(`${RT.length?'Εδώ δεν έχω κατεβασμένους δρόμους για νέα διαδρομή.':'Χωρίς internet και χωρίς κατεβασμένη χώρα δεν γίνεται νέα διαδρομή.'} Γύρνα στη μπλε γραμμή, ${km(q.d)} από εδώ.`,9000);speak('Χωρίς ίντερνετ. Γύρισε στη μπλε γραμμή.')}else say(e.message,6000)}finally{n.busy=false}}
 $('go').onclick=()=>{if(A.from&&me&&dist(A.from.c,me)>2000)say('Η αφετηρία είναι μακριά από τη θέση σου. Θα γίνει νέος υπολογισμός.');begin(0)};
 $('sim').onclick=()=>begin(Math.max(15,O[sel].len/400));$('stop').onclick=end;
 $('rec').onclick=()=>{N.follow=true;$('rec').hidden=true};$('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Σίγαση':'Φωνή';if(mute)hush()};
@@ -722,13 +834,22 @@ const kind=t=>Object.keys(CAT).find(k=>on.has(k)&&CAT[k][5](t));
 async function overpass(q){let busy=false;for(const u of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),35000);
     try{const x=await fetch(u,{method:'POST',body:new URLSearchParams({data:q}),signal:ac.signal});if(x.ok){const j=await x.json();if(!j.elements.length&&/error|timed out/i.test(j.remark||''))throw 0;return j.elements}busy=busy||x.status===429||x.status===504}catch{}finally{clearTimeout(tm)}}
   throw Error(navigator.onLine===false?'Δεν υπάρχει σύνδεση στο διαδίκτυο.':busy?'Η υπηρεσία σημείων είναι φορτωμένη. Δοκίμασε σε ένα λεπτό.':'Η υπηρεσία σημείων δεν απαντά. Δοκίμασε σε λίγο.')}
+// Έτοιμα σημεία Ελλάδας: αρχείο στο GitHub που φτιάχνεται μία φορά την εβδομάδα, ώστε να μη φορτώνουμε το Overpass
+const PURL=['https://cdn.jsdelivr.net/gh/jlygouris/Camper-Navi@data/','https://raw.githubusercontent.com/jlygouris/Camper-Navi/data/'],PF=new Map();let noFile=0;
+async function poiFile(k,fresh){if(PF.has(k)&&!fresh)return PF.get(k);let v;try{v=await dget('d','poi-'+k)}catch{}
+  if((!v||fresh||Date.now()-v.t>7*864e5)&&net&&Date.now()-noFile>6e5)for(const u of PURL){try{const x=await fetch(u+k+'.json',{signal:AbortSignal.timeout?.(20000)});if(!x.ok)continue;v={t:Date.now(),j:await x.json()};try{await dput('d','poi-'+k,v)}catch{}break}catch{}}
+  if(!v){noFile=Date.now();return null}PF.set(k,v.j);return v.j}
+async function fromFiles(r,b){ // τα ίδια στοιχεία που θα έδινε το Overpass
+  if(r?lands(r).length||landAt(r.c[0])!=='GR':landAt([(b[0]+b[2])/2,(b[1]+b[3])/2])!=='GR')return null;const F=await Promise.all([...on].map(k=>poiFile(k)));if(F.some(x=>!x))return net?null:F.some(Boolean)?pickF(F.filter(Boolean),r,b):null;return pickF(F,r,b)}
+function pickF(F,r,b){if(r){const X=r.c.map(c=>c[0]),Y=r.c.map(c=>c[1]);b=[Math.min(...X)-.04,Math.min(...Y)-.03,Math.max(...X)+.04,Math.max(...Y)+.03]}let L;if(r){const G=new Set();for(let d=0;d<=r.len;d+=1000){const c=along(r,d).c,x=Math.floor(c[0]/.05),y=Math.floor(c[1]/.05);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)G.add((x+i)+','+(y+j))}L=c=>G.has(Math.floor(c[0]/.05)+','+Math.floor(c[1]/.05))&&snap(r,c,0,true).d<3000}
+  const E=[],S=new Set();for(const f of F)for(const[lo,la,t]of f){if(lo<b[0]||lo>b[2]||la<b[1]||la>b[3])continue;const k=lo+','+la+(t.name||'');if(S.has(k)||L&&!L([lo,la]))continue;S.add(k);E.push({lon:lo,lat:la,tags:t})}return E}
 async function pois(along_){const id=++pj,M=$('pm');if(!on.size){M.textContent='Διάλεξε τουλάχιστον ένα είδος.';return}
 
   const r=along_&&O[sel];let f,mid;
   if(r){const n=Math.min(90,Math.max(2,Math.ceil(r.len/4000))),P=[];for(let i=0;i<=n;i++){const c=along(r,r.len*i/n).c;P.push(c[1].toFixed(4)+','+c[0].toFixed(4))}f=`(around:3000,${P.join(',')})`}
   else{if(!map)return;const b=map.getBounds();if(b.getNorth()-b.getSouth()>1.6||b.getEast()-b.getWest()>2.2){M.textContent='Η περιοχή είναι μεγάλη. Κάνε ζουμ στον χάρτη και δοκίμασε ξανά.';return}f=`(${[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(x=>x.toFixed(4))})`;mid=me||map.getCenter().toArray()}
   M.textContent='Ψάχνω…';$('pa').disabled=$('pr').disabled=true;
-  try{const E=await overpass(`[out:json][timeout:30];(${[...on].flatMap(k=>CAT[k][2].map(t=>'nwr'+t+f+';')).join('')});out center tags 500;`);if(id!==pj)return;
+  try{const bb=r?null:(q=>[q.getWest(),q.getSouth(),q.getEast(),q.getNorth()])(map.getBounds());let E=await fromFiles(r,bb);if(!E&&!net)throw Error('Χωρίς internet. Τα σημεία κατεβαίνουν μαζί με τον χάρτη της Ελλάδας.');E??=await overpass(`[out:json][timeout:30];(${[...on].flatMap(k=>CAT[k][2].map(t=>'nwr'+t+f+';')).join('')});out center tags 500;`);if(id!==pj)return;
     PO=E.map(e=>{const t=e.tags||{},k=kind(t),c=[e.lon??e.center?.lon,e.lat??e.center?.lat];if(!k||c[0]==null)return null;const p={k,c,t,n:t['name:el']||t.name||t.brand||CAT[k][0]};
       if(r){const s=snap(r,c,0,true);p.o=s.at;p.w=`στο ${fm(s.at/1000,0)}ο km, ${km(s.d)} από τη διαδρομή`}else{p.o=dist(mid,c);p.w=km(p.o)+(me?' από εσένα':' από το κέντρο του χάρτη')}return p}).filter(Boolean).sort((a,b)=>a.o-b.o);
     const n=seen().length;M.textContent=n?`${n} ${n===1?'σημείο':'σημεία'}${n>80?', στη λίστα τα πρώτα 80':''}`+(E.length>=500?'. Υπάρχουν κι άλλα: διάλεξε λιγότερα είδη.':''):'Δεν βρέθηκαν σημεία εδώ στο OpenStreetMap.'+(on.has('elec')?' Σε πολλούς χώρους το ρεύμα δεν είναι καταχωρισμένο: δες και «Camper stop» και «Κάμπινγκ».':'');drawPoi()}
@@ -770,8 +891,8 @@ $('mf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     mine.push({id:Date.now().toString(36)+n,n:nm.slice(0,80),c,ob,k:ob?'ob':CAT[v('type')]?v('type'):'own',note:v('desc').slice(0,500)});n++}
   if(n)saveMine();say(n?`Προστέθηκαν ${n} σημεία.`:'Δεν βρέθηκαν νέα σημεία στο αρχείο.')};
 $('pb').onclick=()=>{groups();drawPoi();$('pr').hidden=!O[sel];$('pd').hidden=true;$('pf').hidden=false;$('poi').hidden=!$('poi').hidden};$('px').onclick=()=>$('poi').hidden=true;$('pa').onclick=()=>pois(false);$('pr').onclick=()=>pois(true);
-new ResizeObserver(()=>{if(innerWidth<760&&$('top').offsetHeight){const b=$('top').getBoundingClientRect().bottom;$('loc').style.top=b+10+'px';$('pb').style.top=b+66+'px';$('mb').style.top=b+122+'px';$('cn').style.top=b+178+'px'}else $('cn').style.top=$('loc').style.top=$('pb').style.top=$('mb').style.top=''}).observe($('top'));
-setBase();vt();theme();let hi=0;const go1=()=>{if(hi)return;hi=1;$('hi').classList.add('off');setTimeout(()=>$('hi').remove(),450);if(V.fresh)openVeh()};$('hi').onclick=go1;setTimeout(go1,2500);
+new ResizeObserver(()=>{if(innerWidth<760&&$('top').offsetHeight){const b=$('top').getBoundingClientRect().bottom;$('loc').style.top=b+10+'px';$('pb').style.top=b+66+'px';$('mb').style.top=b+122+'px';$('cn').style.top=b+178+'px';$('of').style.top=b+234+'px'}else $('of').style.top=$('cn').style.top=$('loc').style.top=$('pb').style.top=$('mb').style.top=''}).observe($('top'));
+setBase();vt();theme();$('of').hidden=!APP?.mapList;natRef();let hi=0;const go1=()=>{if(hi)return;hi=1;$('hi').classList.add('off');setTimeout(()=>$('hi').remove(),450);const nx=()=>{if(V.fresh)openVeh()};if(store('warn')===1)return nx();$('wok').onclick=()=>{store('warn',1);$('wr').close()};$('wr').addEventListener('close',nx,{once:true});$('wr').showModal()};$('hi').onclick=go1;setTimeout(go1,2500);
 if(window.maplibregl)initMap();else say('Ο χάρτης δεν φορτώθηκε. Έλεγξε τη σύνδεση και άνοιξε ξανά.',0);
 window.__app={sunUp,enc,dec,thin,A,pick,price,TOLLS,get O(){return O},get N(){return N}};
 }
