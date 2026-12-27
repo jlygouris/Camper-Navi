@@ -45,7 +45,7 @@ dialog h1{margin:0 0 4px;font-size:26px;line-height:1.1}dialog p{margin:0 0 12px
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.grid label,.ck{font-size:14px;font-weight:600}.grid input,.grid select{display:block;width:100%;height:46px;margin-top:4px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:18px;font-weight:600}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--green)}
 dialog details{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}dialog summary{min-height:40px;display:flex;align-items:center;font-weight:600;cursor:pointer}.hk{display:block;font-size:14px;font-weight:600}.hk input{display:block;width:100%;height:46px;margin-top:4px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:16px}
-#hb,#tb{width:100%;margin-top:4px;font-weight:600}#hw{list-style:none;margin:8px 0;padding:0}#hw li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#hw button{font-size:14px;padding:0 10px}#hw .t{flex:1;text-align:left;background:none;padding:0;font-size:16px;line-height:1.3;color:var(--red);font-weight:600}
+#hb,#tb{width:100%;margin-top:4px;font-weight:600}#hm{scroll-margin:14px 0 110px;font-size:16px!important;color:var(--ink)!important;font-weight:600}#hm:not(:empty){border:2px solid var(--yellow);border-radius:10px;padding:10px 12px;margin:8px 0}#hw{list-style:none;margin:8px 0;padding:0}#hw li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#hw button{font-size:14px;padding:0 10px}#hw .t{flex:1;text-align:left;background:none;padding:0;font-size:16px;line-height:1.3;color:var(--red);font-weight:600}
 .wm{background:#c42a1c;color:#fff;border:2px solid #fff;border-radius:8px;font:800 13px/1 sans-serif;padding:6px 7px;box-shadow:0 2px 6px #0006}
 dialog .main{width:100%;margin-top:14px;min-height:50px}#err{color:var(--red);font-weight:600}
 #nav{position:absolute;inset:0;z-index:4;pointer-events:none}#nav>*{pointer-events:auto}
@@ -466,7 +466,7 @@ function hereParse(j,r){const W=[];let part=false;
       for(const x of sp){const c=x?P[x.offset]:null,at=c?snap(r,c,0,true).at:null;if(W.some(w=>w.t===t&&(at==null||w.at==null||Math.abs(w.at-at)<150)))continue;W.push({t,c,at})}}}
   if((j.notices||[]).some(n=>/match|import|split/i.test((n.code||'')+(n.title||''))))part=true;
   return{W:W.sort((a,b)=>(a.at??0)-(b.at??0)),part,ok:S.length>0}}
-async function hereCheck(){const key=store('hereKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
+async function hereCheck(){const key=store('hereKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){openVeh();document.querySelector('#dlg details').open=true;$('hk').focus();$('err').textContent='Βάλε εδώ το κλειδί, πάτησε Αποθήκευση και μετά ξανά τον έλεγχο.';M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
   const id=job,step=Math.max(1,Math.ceil(r.c.length/20000)),T=r.c.filter((_,i)=>i%step===0||i===r.c.length-1).map(c=>({lat:c[1],lng:c[0]})),g=V.mg?.1:0,cm=x=>Math.round(x*100);
   const q=new URLSearchParams({transportMode:'truck',return:'polyline,summary',spans:'notices','vehicle[height]':cm(V.h+g),'vehicle[width]':cm(V.w+g),'vehicle[length]':cm(V.l),'vehicle[grossWeight]':Math.round(V.m*1000),'vehicle[axleCount]':V.ax});if(V.m<=3.5)q.set('vehicle[category]','lightTruck');q.set('apiKey',key);
   M.textContent='Η HERE ελέγχει τη διαδρομή…';$('hb').disabled=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
@@ -486,7 +486,7 @@ function ttParse(j,r){const R=j.routes?.[0],P=(R?.legs||[]).flatMap(l=>l.points|
   const W=[];for(const x of R.sections||[]){if(x.sectionType!=='TRAVEL_MODE'||x.travelMode!=='other')continue;const a=x.startPointIndex,b=x.endPointIndex,m=P[a+b>>1];if(!P[a]||!P[b])continue;let L=0;for(let i=a+1;i<=b;i++)L+=dist(P[i-1],P[i]);W.push({t:`ακατάλληλο κομμάτι για το όχημα, ${km(L)}`,c:b-a>1?m:[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2],at:snap(r,P[a],0,true).at})}
   let off=0;for(let i=0;i<r.c.length;i+=Math.max(1,r.c.length>>6)){let d=1e9;for(const p of P){const q=dist(p,r.c[i]);if(q<d)d=q}if(d>1500)off++}
   return{W:W.sort((a,b)=>a.at-b.at),off:off>1}}
-async function ttCheck(){const key=store('ttKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
+async function ttCheck(){const key=store('ttKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){openVeh();document.querySelector('#dlg details').open=true;$('tt').focus();$('err').textContent='Βάλε εδώ το κλειδί, πάτησε Αποθήκευση και μετά ξανά τον έλεγχο.';M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
   const id=job,g=V.mg?.1:0,step=Math.max(1,Math.ceil(r.c.length/10000)),S=r.c.filter((_,i)=>i%step===0||i===r.c.length-1).map(c=>({latitude:c[1],longitude:c[0]})),A0=S[0],B0=S.at(-1);
   const q=new URLSearchParams({travelMode:'truck',vehicleCommercial:false,vehicleHeight:(V.h+g).toFixed(2),vehicleWidth:(V.w+g).toFixed(2),vehicleLength:V.l,vehicleWeight:Math.round(V.m*1000),vehicleNumberOfAxles:V.ax,sectionType:'travelMode',traffic:false,key});
   M.textContent='Η TomTom ελέγχει τη διαδρομή…';$('tb').disabled=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
@@ -497,6 +497,8 @@ async function ttCheck(){const key=store('ttKey'),r=O[sel],M=$('hm');if(!r)retur
     showW(z.W,'Η TomTom',(z.W.length?' Δεν λέει την αιτία: μπορεί να είναι διάσταση ή απαγόρευση φορτηγών.':'')+(z.off?' Προσοχή: ακολούθησε εν μέρει άλλο δρόμο, οπότε ο έλεγχος δεν είναι πλήρης.':''),'TomTom')}
   catch(e){if(id===job)M.textContent=e.message}finally{clearTimeout(tm);$('tb').disabled=false}}
 function btns(){const h=!!store('hereKey'),t=!!store('ttKey');$('hb').hidden=!h;$('tb').hidden=h&&!t}
+new MutationObserver(()=>{if($('hm').textContent)requestAnimationFrame(()=>$('hm').scrollIntoView({block:'nearest'}))}).observe($('hm'),{childList:true,characterData:true,subtree:true});
+for(const[b,t]of[['tb','TomTom'],['hb','HERE']])new MutationObserver(()=>$(b).textContent=$(b).disabled?`Ελέγχω με ${t}…`:`Έλεγχος περιορισμών με ${t}`).observe($(b),{attributes:true,attributeFilter:['disabled']});
 $('hb').onclick=hereCheck;$('tb').onclick=ttCheck;btns();
 
 // ── Πλοήγηση
