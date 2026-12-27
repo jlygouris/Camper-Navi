@@ -44,6 +44,9 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(460px,calc(100% - 20px
 dialog h1{margin:0 0 4px;font-size:26px;line-height:1.1}dialog p{margin:0 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.grid label,.ck{font-size:14px;font-weight:600}.grid input,.grid select{display:block;width:100%;height:46px;margin-top:4px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:18px;font-weight:600}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--green)}
+dialog details{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}dialog summary{min-height:40px;display:flex;align-items:center;font-weight:600;cursor:pointer}.hk{display:block;font-size:14px;font-weight:600}.hk input{display:block;width:100%;height:46px;margin-top:4px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:16px}
+#hb,#tb{width:100%;margin-top:4px;font-weight:600}#hw{list-style:none;margin:8px 0;padding:0}#hw li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#hw button{font-size:14px;padding:0 10px}#hw .t{flex:1;text-align:left;background:none;padding:0;font-size:16px;line-height:1.3;color:var(--red);font-weight:600}
+.wm{background:#c42a1c;color:#fff;border:2px solid #fff;border-radius:8px;font:800 13px/1 sans-serif;padding:6px 7px;box-shadow:0 2px 6px #0006}
 dialog .main{width:100%;margin-top:14px;min-height:50px}#err{color:var(--red);font-weight:600}
 #nav{position:absolute;inset:0;z-index:4;pointer-events:none}#nav>*{pointer-events:auto}
 #turn{position:absolute;left:10px;right:10px;top:calc(10px + var(--t));max-width:520px;background:var(--green);color:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center;box-shadow:0 4px 18px #0006}
@@ -95,6 +98,7 @@ dialog .main{width:100%;margin-top:14px;min-height:50px}#err{color:var(--red);fo
 <section id="sheet" hidden aria-live="polite">
   <div id="opts"></div><p id="verdict"></p>
   <ul id="tl"></ul>
+  <button id="tb">Έλεγχος περιορισμών με TomTom</button><button id="hb" hidden>Έλεγχος περιορισμών με HERE</button><p id="hm" class="mute" role="status"></p><ul id="hw"></ul>
   <div class="go"><button id="go" class="main">Ξεκίνα</button><button id="sim">Προσομοίωση</button></div>
   <p class="warn">Οι περιορισμοί ύψους, πλάτους και βάρους προέρχονται από το OpenStreetMap και μπορεί να λείπουν. Η πινακίδα στον δρόμο υπερισχύει πάντα.</p>
 </section>
@@ -115,6 +119,7 @@ dialog .main{width:100%;margin-top:14px;min-height:50px}#err{color:var(--red);fo
   </div>
   <label class="ck"><input type="checkbox" id="mg"> Περιθώριο ασφαλείας 10 cm σε ύψος και πλάτος</label>
   <label class="ck"><input type="checkbox" id="up"> Αποφυγή χωματόδρομων</label>
+  <details><summary>Δεύτερος έλεγχος περιορισμών (δοκιμή)</summary><p class="mute">Κλειδί (API key) από δικό σου λογαριασμό: my.tomtom.com ή platform.here.com. Μένει μόνο σε αυτή τη συσκευή και στέλνεται μόνο στην εταιρεία του. Αρκεί το ένα.</p><label class="hk">Κλειδί TomTom<input id="tt" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="προαιρετικό"></label><br><label class="hk">Κλειδί HERE<input id="hk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="προαιρετικό"></label></details>
   <p id="err" role="alert"></p><button class="main">Αποθήκευση</button>
 </form></dialog>
 <div id="msg" role="status" hidden></div>
@@ -277,12 +282,12 @@ function price(t){ // τιμή για το όχημα, null αν δεν υπάρ
   if(t[2]==='NAO'&&V.h<=2.7)return p[0];           // Αττική Οδός: όριο ύψους 2,70
   const c=cat();return c===2?p[0]:c===3?p[1]:Math.round(p[1]*1.4*20)/20} // κατ.4: εκτίμηση ×1,4
 const vt=()=>$('vt').textContent=`${fm(V.h)} × ${fm(V.w)} × ${fm(V.l,1)} μ. · ${fm(V.m,1)} t · όριο ${fm(V.lim,V.lim%1?2:0)} €`;
-function openVeh(){for(const k of['h','w','l','m','lim','fc','fp'])$(k).value=String(V[k]).replace('.',',');$('ax').value=V.ax;$('vx').value=V.vx||'';$('mg').checked=V.mg;$('up').checked=V.up;$('err').textContent='';$('dlg').showModal()}
+function openVeh(){for(const k of['h','w','l','m','lim','fc','fp'])$(k).value=String(V[k]).replace('.',',');$('ax').value=V.ax;$('vx').value=V.vx||'';$('hk').value=store('hereKey')||'';$('tt').value=store('ttKey')||'';$('mg').checked=V.mg;$('up').checked=V.up;$('err').textContent='';$('dlg').showModal()}
 $('veh').onclick=openVeh;
 $('vf').onsubmit=e=>{e.preventDefault();const n={},lim={h:[1.4,4.5,'Ύψος'],w:[1.4,3,'Πλάτος'],l:[3,20,'Μήκος'],m:[.8,40,'Βάρος'],lim:[0,100,'Όριο διοδίων'],fc:[3,60,'Κατανάλωση'],fp:[.3,5,'Τιμή καυσίμου']};
   for(const k in lim){n[k]=num($(k).value);if(!(n[k]>=lim[k][0]&&n[k]<=lim[k][1])){$('err').textContent=`${lim[k][2]}: βάλε τιμή από ${fm(lim[k][0],1)} έως ${fm(lim[k][1],1)}.`;$(k).focus();return}}
   const vx=$('vx').value.trim()?num($('vx').value):0;if(vx&&!(vx>=30&&vx<=140)){$('err').textContent='Δική μου μέγιστη: βάλε από 30 έως 140 ή άφησέ το κενό.';$('vx').focus();return}
-  V={...n,vx,ax:+$('ax').value,mg:$('mg').checked,up:$('up').checked};store('veh',V);vt();$('dlg').close();drawTolls();if(A.to)plan()};
+  V={...n,vx,ax:+$('ax').value,mg:$('mg').checked,up:$('up').checked};store('veh',V);store('hereKey',$('hk').value.trim());store('ttKey',$('tt').value.trim());btns();vt();$('dlg').close();drawTolls();if(A.to)plan()};
 
 // ── Χάρτης
 let base=[],topo=store('topo')!==false,bad_=0;
@@ -343,7 +348,14 @@ $('swap').onclick=async()=>{if(!A.from&&!$('from').value&&A.to){try{A.from={c:aw
 function dec(s){let i=0,la=0,lo=0,o=[];const v=()=>{let b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);return r&1?~(r>>1):r>>1};while(i<s.length){la+=v();lo+=v();o.push([lo/1e6,la/1e6])}return o}
 let last=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const box=(c,r)=>{const d=r/111320,e=d/Math.cos(c[1]*rad),f=n=>+n.toFixed(6);return[[f(c[0]-e),f(c[1]-d)],[f(c[0]+e),f(c[1]-d)],[f(c[0]+e),f(c[1]+d)],[f(c[0]-e),f(c[1]+d)],[f(c[0]-e),f(c[1]-d)]]};
+// Δικά μου εμπόδια: όποιο δεν χωράει το όχημα αποκλείεται, και ξαναζητάμε διαδρομή
+const blocks=p=>{const o=p.ob,g=V.mg?.1:0;return!!o&&(o.block||V.h+g>o.h||V.w+g>o.w||V.l>o.l||V.m>o.m)};
+let HX=[]; // σημεία HERE που ζήτησες να αποφύγει, μόνο για αυτή τη χρήση
 async function route(from,to,ex=[],o={}){
+  const X=[...ex,...HX];for(let n=0;n<6;n++){const r=await route1(from,to,X,o);const hit=mine.filter(p=>blocks(p)&&!X.some(x=>x.id===p.id)&&dist(p.c,from)>30&&dist(p.c,to)>30&&snap(r,p.c,0,true).d<15);
+    if(!hit.length)return r;for(const p of hit)X.push({c:p.c,r:15,id:p.id})}
+  const e=Error('Δεν βρέθηκε δρόμος που να αποφεύγει τα εμπόδιά σου.');e.none=true;throw e}
+async function route1(from,to,ex=[],o={}){
   const g=V.mg?.1:0,T={height:+(V.h+g).toFixed(2),width:+(V.w+g).toFixed(2),length:V.l,weight:V.m,axle_count:V.ax,use_tracks:0,top_speed:V.vx||(V.m>3.5?80:110),...o};
   if(V.m<=3.5)T.hgv_no_access_penalty=30;   // έως 3,5 t οι απαγορεύσεις φορτηγών δεν μας αφορούν, οι διαστάσεις ναι
   if(V.up)T.exclude_unpaved=true;
@@ -414,19 +426,19 @@ let O={},sel='by',job=0;
 async function plan(){
   const id=++job,live=()=>id===job;if(!A.to)return;
   let f=A.from?.c;if(!f){if($('from').value.trim()){say('Διάλεξε αφετηρία από τη λίστα.');return}try{say('Βρίσκω τη θέση σου…',0);f=me=await geo();putMe(f)}catch(e){say(e.message,8000);$('from').focus();return}}
-  A.f=f;O={};LC=new Map();$('sheet').hidden=true;$('poi').hidden=true;
+  A.f=f;O={};LC=new Map();clearHere();const tk_=A.to.c.join();if(HX.to!==tk_){HX=[];HX.to=tk_}$('sheet').hidden=true;$('poi').hidden=true;
   try{say('Υπολογίζω διαδρομή για το όχημά σου…',0);const G=await legs(f,A.via,{},live);if(!G||!live())return;const a=O.fast=chain(G,A.via);O.legs=G;
     if(a.tolls.some(bad)){say('Ψάχνω παράκαμψη για τα ακριβά διόδια…',0);await mkBy(live);if(!live())return}else sel='fast';
     if(a.tolls.length){say('Ελέγχω και διαδρομή χωρίς διόδια…',0);try{const g=await legs(f,A.via,{use_tolls:0,exclude_tolls:true},live),z=g&&chain(g,A.via);if(z&&!z.tolls.length)O.free=z}catch{}if(!live())return}
     $('msg').hidden=true;panel();fit()}
   catch(e){if(live())say(e.message,9000)}}
 async function mkBy(live){const b=await byLegs(O.legs,A.via,live,(i,n,t)=>say(`Παράκαμψη ${i} από ${n}: ${t}…`,0));if(!live()||!b)return;if(b.by.length||!O.fast.tolls.some(bad)){O.by=b;sel='by'}else{delete O.by;sel='fast'}}
-async function redo(){const id=++job,live=()=>id===job;try{if(O.fast.tolls.some(bad))await mkBy(live);else{delete O.by;sel='fast'}if(!live())return;$('msg').hidden=true;panel();fit();if(O.fast.tolls.some(bad)&&!O.by)say('Δεν βρέθηκε λογική παράκαμψη.')}catch(e){if(live())say(e.message,9000)}}
+async function redo(){clearHere();const id=++job,live=()=>id===job;try{if(O.fast.tolls.some(bad))await mkBy(live);else{delete O.by;sel='fast'}if(!live())return;$('msg').hidden=true;panel();fit();if(O.fast.tolls.some(bad)&&!O.by)say('Δεν βρέθηκε λογική παράκαμψη.')}catch(e){if(live())say(e.message,9000)}}
 const NM={by:'Χωρίς ακριβά διόδια',fast:'Γρήγορη',free:'Χωρίς διόδια'};
 const fuel=r=>r.km/1e5*V.fc*V.fp;
 function panel(){const T=$('opts');T.replaceChildren();
   for(const k of['by','fast','free']){const r=O[k];if(!r)continue;const b=document.createElement('button');b.className='opt';b.setAttribute('aria-pressed',k===sel);
-    b.innerHTML=`<b>${NM[k]}</b><span class="eur">${fm(r.eur)} €${r.unk?' +?':''}</span><small>${dur(r.s)} · ${fm(r.km/1000,0)} km</small><small>καύσιμο ~${fm(fuel(r),0)} €</small>`;b.onclick=()=>{sel=k;panel();show()};T.append(b)}
+    b.innerHTML=`<b>${NM[k]}</b><span class="eur">${fm(r.eur)} €${r.unk?' +?':''}</span><small>${dur(r.s)} · ${fm(r.km/1000,0)} km</small><small>καύσιμο ~${fm(fuel(r),0)} €</small>`;b.onclick=()=>{if(sel!==k)clearHere();sel=k;panel();show()};T.append(b)}
   const r=O[sel],f=O.fast;let v='';
   if(sel!=='fast'&&f){const net=f.eur-r.eur-(fuel(r)-fuel(f)),dt=r.s-f.s;v=`Γλιτώνεις ${fm(f.eur-r.eur)} € διόδια με ${dt>=0?dur(dt)+' παραπάνω':dur(-dt)+' λιγότερο'}. `+(net>=0?`Μαζί με το καύσιμο, κερδίζεις περίπου ${fm(net)} €.`:`Με το επιπλέον καύσιμο χάνεις περίπου ${fm(-net)} €.`);if(sel==='by'&&!r.done)v+=' Για κάποιον ακριβό σταθμό δεν βρέθηκε λογική παράκαμψη.'}
   else if(!O.by)v=r.tolls.some(bad)?'Δεν βρέθηκε λογική παράκαμψη για τους ακριβούς σταθμούς.':r.tolls.length?`Κανένας σταθμός δεν φτάνει τα ${fm(V.lim)} €.`:'Η διαδρομή δεν έχει διόδια.';
@@ -438,6 +450,54 @@ function panel(){const T=$('opts');T.replaceChildren();
   $('sheet').hidden=false}
 function show(){if(!ready)return;const r=O[sel];map.getSource('rt').setData(line(r?r.c:[]));const a=!N&&sel!=='fast'&&O.fast;map.getSource('alt').setData(line(a?a.c:[]))}
 function fit(){if(!ready)return;show();const b=new maplibregl.LngLatBounds();for(const p of O[sel].c)b.extend(p);const wide=innerWidth>=760;map.fitBounds(b,{padding:wide?{top:60,bottom:60,left:510,right:60}:{top:Math.min(210,innerHeight*.28),bottom:Math.min($('sheet').offsetHeight+20,innerHeight*.55),left:30,right:50},duration:600})}
+
+// ── Έλεγχος με HERE: στέλνουμε τη διαδρομή μας και ζητάμε πού παραβιάζονται περιορισμοί. Τα αποτελέσματα δεν αποθηκεύονται.
+const FT='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function flex(s){let i=0;const u=()=>{let r=0n,sh=0n,v;do{v=FT.indexOf(s[i++]);if(v<0)throw Error('flex');r|=BigInt(v&31)<<sh;sh+=5n}while(v>=32);return r},z=()=>{const v=u();return Number(v&1n?-((v+1n)/2n):v/2n)};
+  u();const h=Number(u()),p=10**(h&15),d3=(h>>4)&7,o=[];let a=0,b=0;while(i<s.length){a+=z();b+=z();if(d3)z();o.push([b/p,a/p])}return o}
+let hm=[];
+function clearHere(){hm.forEach(m=>m.remove());hm=[];$('hw').replaceChildren();$('hm').textContent=''}
+function lims(d){const o=[],w=d.maxGrossWeight??(typeof d.maxWeight==='object'?d.maxWeight?.value:d.maxWeight)??d.maxCurrentWeight,ax=typeof d.maxWeightPerAxle==='number'?d.maxWeightPerAxle:null;if(d.maxHeight)o.push(`ύψος έως ${fm(d.maxHeight/100)} μ.`);if(d.maxWidth)o.push(`πλάτος έως ${fm(d.maxWidth/100)} μ.`);if(d.maxLength)o.push(`μήκος έως ${fm(d.maxLength/100,1)} μ.`);if(typeof w==='number')o.push(`βάρος έως ${fm(w/1000,1)} t`);if(ax)o.push(`βάρος άξονα έως ${fm(ax/1000,1)} t`);return o}
+function hereParse(j,r){const W=[];let part=false;
+  const S=(j.routes?.[0]?.sections||[]);if(S.length>1)part=true;
+  for(const s of S){const L=s.notices||[],P=s.polyline?flex(s.polyline):[];
+    const G=L.map((n,i)=>({n,i})).filter(x=>/^violated/i.test(x.n.code)&&!/carpool|avoid/i.test(x.n.code));
+    for(const{n,i}of G){const D=n.details?.length?n.details:[{}],t=[...new Set(D.flatMap(lims))].join(', ')||'απαγόρευση για το όχημα';let sp=(s.spans||[]).filter(x=>x.notices?.includes(i));if(!sp.length)sp=[null];
+      for(const x of sp){const c=x?P[x.offset]:null,at=c?snap(r,c,0,true).at:null;if(W.some(w=>w.t===t&&(at==null||w.at==null||Math.abs(w.at-at)<150)))continue;W.push({t,c,at})}}}
+  if((j.notices||[]).some(n=>/match|import|split/i.test((n.code||'')+(n.title||''))))part=true;
+  return{W:W.sort((a,b)=>(a.at??0)-(b.at??0)),part,ok:S.length>0}}
+async function hereCheck(){const key=store('hereKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
+  const id=job,step=Math.max(1,Math.ceil(r.c.length/20000)),T=r.c.filter((_,i)=>i%step===0||i===r.c.length-1).map(c=>({lat:c[1],lng:c[0]})),g=V.mg?.1:0,cm=x=>Math.round(x*100);
+  const q=new URLSearchParams({transportMode:'truck',return:'polyline,summary',spans:'notices','vehicle[height]':cm(V.h+g),'vehicle[width]':cm(V.w+g),'vehicle[length]':cm(V.l),'vehicle[grossWeight]':Math.round(V.m*1000),'vehicle[axleCount]':V.ax});if(V.m<=3.5)q.set('vehicle[category]','lightTruck');q.set('apiKey',key);
+  M.textContent='Η HERE ελέγχει τη διαδρομή…';$('hb').disabled=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
+  try{let x,j;try{x=await fetch('https://router.hereapi.com/v8/import?'+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trace:T}),signal:ac.signal});j=await x.json().catch(()=>({}))}catch{throw Error('Η HERE δεν απαντά. Έλεγξε τη σύνδεση και δοκίμασε ξανά.')}
+    if(x.status===401||x.status===403)throw Error('Η HERE δεν δέχτηκε το κλειδί. Έλεγξέ το στο «Όχημα».');if(x.status===429)throw Error('Έφτασες το όριο αιτημάτων της HERE ή είναι φορτωμένη. Δοκίμασε αργότερα.');
+    if(!x.ok)throw Error(`Η HERE απάντησε με σφάλμα ${x.status}${j.code?' ('+j.code+')':''}${j.cause||j.title?': '+(j.cause||j.title):''}`);
+    if(id!==job||O[sel]!==r)return;const{W,part,ok}=hereParse(j,r);if(!ok)throw Error('Η HERE δεν μπόρεσε να ταιριάξει τη διαδρομή στους δικούς της δρόμους.');
+    showW(W,'Η HERE',part?' Προσοχή: μέρος της διαδρομής δεν ταίριαξε και ίσως δεν ελέγχθηκε.':'','HERE')}
+  catch(e){if(id===job)M.textContent=e.message}finally{clearTimeout(tm);$('hb').disabled=false}}
+function showW(W,who,extra,src){const M=$('hm');
+    M.textContent=(W.length?`${who} βρήκε ${W.length} ${W.length===1?'σημείο':'σημεία'} με περιορισμό για το όχημά σου.`:`${who} δεν βρήκε περιορισμό για το όχημά σου.`)+extra+' Πηγή ελέγχου: '+src+'.';
+    for(const w of W){const li=document.createElement('li'),b=document.createElement('button');b.className='t';b.textContent=w.t[0].toUpperCase()+w.t.slice(1)+(w.at!=null?` · στο ${fm(w.at/1000,0)}ο km`:'');li.append(b);
+      if(w.c){b.onclick=()=>map?.flyTo({center:w.c,zoom:16,padding:{top:0,left:0,right:0,bottom:innerWidth<760?innerHeight*.45:0}});const a=document.createElement('button');a.textContent='Απόφυγε';a.onclick=()=>{HX.push({c:w.c,r:15});plan()};li.append(a);if(map){const d=document.createElement('div');d.className='wm';d.textContent='!';d.title=w.t;hm.push(new maplibregl.Marker({element:d}).setLngLat(w.c).addTo(map))}}
+      $('hw').append(li)}}
+// TomTom: ξαναχτίζει τη διαδρομή μας και σημειώνει ως «other» όσα κομμάτια δεν είναι κατάλληλα για το όχημα
+function ttParse(j,r){const R=j.routes?.[0],P=(R?.legs||[]).flatMap(l=>l.points||[]).map(p=>[p.longitude,p.latitude]);if(P.length<2)return null;
+  const W=[];for(const x of R.sections||[]){if(x.sectionType!=='TRAVEL_MODE'||x.travelMode!=='other')continue;const a=x.startPointIndex,b=x.endPointIndex,m=P[a+b>>1];if(!P[a]||!P[b])continue;let L=0;for(let i=a+1;i<=b;i++)L+=dist(P[i-1],P[i]);W.push({t:`ακατάλληλο κομμάτι για το όχημα, ${km(L)}`,c:b-a>1?m:[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2],at:snap(r,P[a],0,true).at})}
+  let off=0;for(let i=0;i<r.c.length;i+=Math.max(1,r.c.length>>6)){let d=1e9;for(const p of P){const q=dist(p,r.c[i]);if(q<d)d=q}if(d>1500)off++}
+  return{W:W.sort((a,b)=>a.at-b.at),off:off>1}}
+async function ttCheck(){const key=store('ttKey'),r=O[sel],M=$('hm');if(!r)return;clearHere();if(!key){M.textContent='Βάλε πρώτα το κλειδί σου: Όχημα → Δεύτερος έλεγχος περιορισμών.';return}
+  const id=job,g=V.mg?.1:0,step=Math.max(1,Math.ceil(r.c.length/10000)),S=r.c.filter((_,i)=>i%step===0||i===r.c.length-1).map(c=>({latitude:c[1],longitude:c[0]})),A0=S[0],B0=S.at(-1);
+  const q=new URLSearchParams({travelMode:'truck',vehicleCommercial:false,vehicleHeight:(V.h+g).toFixed(2),vehicleWidth:(V.w+g).toFixed(2),vehicleLength:V.l,vehicleWeight:Math.round(V.m*1000),vehicleNumberOfAxles:V.ax,sectionType:'travelMode',traffic:false,key});
+  M.textContent='Η TomTom ελέγχει τη διαδρομή…';$('tb').disabled=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
+  try{let x,j;try{x=await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${A0.latitude},${A0.longitude}:${B0.latitude},${B0.longitude}/json?${q}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({supportingPoints:S}),signal:ac.signal});j=await x.json().catch(()=>({}))}catch{throw Error('Η TomTom δεν απαντά. Έλεγξε τη σύνδεση και το κλειδί, και δοκίμασε ξανά.')}
+    if(x.status===401||x.status===403)throw Error('Η TomTom δεν δέχτηκε το κλειδί. Έλεγξε ότι το αντέγραψες ολόκληρο και ότι έχει ενεργό το Routing API.');if(x.status===429)throw Error('Έφτασες το όριο αιτημάτων της TomTom. Δοκίμασε αργότερα.');
+    const m=j.detailedError?.code||j.error?.description||j.error||'';if(!x.ok)throw Error(/CANNOT_RESTORE/.test(JSON.stringify(j))?'Η TomTom δεν μπόρεσε να ταιριάξει τη διαδρομή στους δικούς της δρόμους.':`Η TomTom απάντησε με σφάλμα ${x.status}${typeof m==='string'&&m?': '+m:''}`);
+    if(id!==job||O[sel]!==r)return;const z=ttParse(j,r);if(!z)throw Error('Η TomTom δεν έστειλε διαδρομή για έλεγχο.');
+    showW(z.W,'Η TomTom',(z.W.length?' Δεν λέει την αιτία: μπορεί να είναι διάσταση ή απαγόρευση φορτηγών.':'')+(z.off?' Προσοχή: ακολούθησε εν μέρει άλλο δρόμο, οπότε ο έλεγχος δεν είναι πλήρης.':''),'TomTom')}
+  catch(e){if(id===job)M.textContent=e.message}finally{clearTimeout(tm);$('tb').disabled=false}}
+function btns(){const h=!!store('hereKey'),t=!!store('ttKey');$('hb').hidden=!h;$('tb').hidden=h&&!t}
+$('hb').onclick=hereCheck;$('tb').onclick=ttCheck;btns();
 
 // ── Πλοήγηση
 let N=null,mute=false,lock=null;
@@ -518,7 +578,7 @@ const CAT={ // όνομα, χρώμα, φίλτρα Overpass, εικονίδιο
  view:['Θέα','#4b6b1e',['[tourism=viewpoint]'],'M3 12c5-8 13-8 18 0-5 8-13 8-18 0zM12 9.500a2.500 2.500 0 1 0 .1 0',5,t=>t.tourism==='viewpoint'],
  sight:['Αξιοθέατα, μουσεία','#74421c',['[tourism=museum]','[tourism=attraction]','[historic=archaeological_site]'],'M5 7h14M7 7v11M12 7v11M17 7v11M5 18h14M7 4h10',5,t=>/^(museum|attraction)$/.test(t.tourism)||t.historic==='archaeological_site'],
  picnic:['Πικνίκ','#3e7a4d',['[tourism=picnic_site]'],'M4 9h16M8 9l-3 10M16 9l3 10M6 14h12',5,t=>t.tourism==='picnic_site']};
-const GR=['Τροχόσπιτο','Όχημα','Φαγητό και ψώνια','Υπηρεσίες','Υγεία και ασφάλεια','Βόλτα','Τα δικά μου'],MY=['Δικό μου σημείο','#b28900',[],'M12 4l2.400 5.200 5.600.6-4.200 3.800 1.200 5.600-5-2.900-5 2.900 1.200-5.600L4 9.800l5.600-.6z'],C=k=>CAT[k]||MY;
+const GR=['Τροχόσπιτο','Όχημα','Φαγητό και ψώνια','Υπηρεσίες','Υγεία και ασφάλεια','Βόλτα','Τα δικά μου'],MY=['Δικό μου σημείο','#b28900',[],'M12 4l2.400 5.200 5.600.6-4.200 3.800 1.200 5.600-5-2.900-5 2.900 1.200-5.600L4 9.800l5.600-.6z'],OB=['Εμπόδιο','#c42a1c',[],'M12 4 2.500 20h19zM12 10v5M12 17.500v.1'],C=k=>CAT[k]||(k==='ob'?OB:MY);
 let mine=store('mine')||[],grp=0;
 let on=new Set(store('poi')||['site','camp','dump','water']),PO=[],pj=0;
 const ico=k=>`<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="${C(k)[1]}"/><path transform="translate(4.200 4.200) scale(.9)" d="${C(k)[3]}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -527,13 +587,13 @@ function groups(){$('gr').replaceChildren(...GR.map((g,i)=>{const b=document.cre
   $('ps').hidden=grp===6;$('my').hidden=grp!==6;$('gr').children[grp].scrollIntoView({block:'nearest',inline:'nearest'})}
 function poiLayer(){ // εικονίδια σχεδιασμένα σε canvas
   const img=(id,k,bg,fg)=>{const z=68,c=document.createElement('canvas');c.width=c.height=z;const g=c.getContext('2d');g.scale(2,2);g.fillStyle=fg;g.beginPath();g.arc(17,17,17,0,7);g.fill();g.fillStyle=bg;g.beginPath();g.arc(17,17,15,0,7);g.fill();g.translate(6.2,6.2);g.scale(.9,.9);g.strokeStyle=fg;g.lineWidth=2.2;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(C(k)[3]));map.addImage(id,g.getImageData(0,0,z,z),{pixelRatio:2})};
-  for(const k of[...Object.keys(CAT),'own']){if(CAT[k])img('p-'+k,k,CAT[k][1],'#fff');img('m-'+k,k,'#ffd500','#10201a')} // κίτρινα = δικά μου
+  img('m-ob','ob','#c42a1c','#fff');for(const k of[...Object.keys(CAT),'own']){if(CAT[k])img('p-'+k,k,CAT[k][1],'#fff');img('m-'+k,k,'#ffd500','#10201a')} // κίτρινα = δικά μου
   map.addSource('poi',{type:'geojson',data:fc([])});map.addLayer({id:'poi',type:'symbol',source:'poi',layout:{'icon-image':['concat','p-',['get','k']],'icon-size':['interpolate',['linear'],['zoom'],7,.6,13,1],'icon-allow-overlap':true}});
   map.addSource('mine',{type:'geojson',data:fc([])});map.addLayer({id:'mine',type:'symbol',source:'mine',layout:{'icon-image':['concat','m-',['get','k']],'icon-size':['interpolate',['linear'],['zoom'],6,.7,13,1.1],'icon-allow-overlap':true}});
   map.on('click',e=>{const h=map.queryRenderedFeatures(e.point,{layers:['mine','poi']})[0];if(h)detail(h.layer.id==='mine'?mine[h.properties.i]:PO[h.properties.i])});
   map.on('mouseenter','mine',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','mine',()=>map.getCanvas().style.cursor='');map.on('mouseenter','poi',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','poi',()=>map.getCanvas().style.cursor='')}
 const seen=()=>PO.filter(p=>on.has(p.k));
-function drawPoi(){if(map?.getSource('mine'))map.getSource('mine').setData(fc(mine.map((p,i)=>({type:'Feature',properties:{k:CAT[p.k]?p.k:'own',i},geometry:{type:'Point',coordinates:p.c}}))));
+function drawPoi(){if(map?.getSource('mine'))map.getSource('mine').setData(fc(mine.map((p,i)=>({type:'Feature',properties:{k:CAT[p.k]||p.k==='ob'?p.k:'own',i},geometry:{type:'Point',coordinates:p.c}}))));
   if(ready)map.getSource('poi').setData(fc(PO.map((p,i)=>({type:'Feature',properties:{k:p.k,i},geometry:{type:'Point',coordinates:p.c}})).filter((_,i)=>on.has(PO[i].k))));
   const L=$('pl');L.replaceChildren();let Q=seen().slice(0,80);
   if(grp===6){const m=me||(map?map.getCenter().toArray():[23.7,38]);for(const p of mine){p.o=dist(m,p.c);p.w=km(p.o)+(me?' από εσένα':' από το κέντρο του χάρτη')}Q=[...mine].sort((a,b)=>a.o-b.o);$('pm').textContent=mine.length?'':'Κράτα πατημένο ένα σημείο στον χάρτη ή άνοιξε ένα σημείο ενδιαφέροντος και πάτησε «Αποθήκευση».'}
@@ -555,7 +615,7 @@ async function pois(along_){const id=++pj,M=$('pm');if(!on.size){M.textContent='
   catch(e){if(id===pj)M.textContent=e.message}finally{if(id===pj)$('pa').disabled=$('pr').disabled=false}}
 const YN={yes:'ναι',no:'όχι',customers:'μόνο για πελάτες',designated:'ναι',permissive:'ναι',private:'ιδιωτικό'};
 function detail(p){if(!p)return;const D=$('pd'),t=p.t||{},own=mine.includes(p);D.replaceChildren();const E=(g,x,c)=>{const e=document.createElement(g);if(x)e.textContent=x;if(c)e.className=c;return e};
-  const h=E('div','','hd');h.append(E('h2',p.n));const b=E('button',N?'Κλείσιμο':'Πίσω');b.onclick=()=>{D.hidden=true;$('pf').hidden=false;if(N)$('poi').hidden=true};h.append(b);D.append(h,E('p',[C(p.k)[0],p.w].filter(Boolean).join(' · '),'mute'));if(p.note)D.append(E('p',p.note));
+  const h=E('div','','hd');h.append(E('h2',p.n));const b=E('button',N?'Κλείσιμο':'Πίσω');b.onclick=()=>{D.hidden=true;$('pf').hidden=false;if(N)$('poi').hidden=true};h.append(b);D.append(h,E('p',[C(p.k)[0],p.w].filter(Boolean).join(' · '),'mute'));if(p.note)D.append(E('p',p.note));if(p.ob){D.append(E('p',obt(p.ob)));D.append(E('p',blocks(p)?'Το όχημά σου δεν περνάει. Οι διαδρομές το αποφεύγουν.':'Το όχημά σου περνάει.',blocks(p)?'hi':''))}
   const mh=num(t.maxheight),ml=num(t.maxlength);if(mh<V.h)D.append(E('p',`Όριο ύψους ${fm(mh)} μ.: το όχημά σου δεν χωράει.`,'hi'));if(ml<V.l)D.append(E('p',`Όριο μήκους ${fm(ml,1)} μ.: το όχημά σου δεν χωράει.`,'hi'));
   for(const[k,l]of[['motorhome','Αυτοκινούμενα'],['caravans','Τροχόσπιτα'],['fee','Με πληρωμή'],['charge','Τιμή'],['opening_hours','Ωράριο'],['power_supply','Ρεύμα'],['drinking_water','Πόσιμο νερό'],['sanitary_dump_station','Άδειασμα λυμάτων'],['shower','Ντους'],['toilets','Τουαλέτες'],['capacity','Θέσεις'],['access','Πρόσβαση'],['fuel:lpg','Υγραέριο κίνησης'],['fuel:adblue','AdBlue'],['atm','ATM'],['operator','Φορέας'],['cuisine','Κουζίνα']])if(t[k])D.append(E('p',`${l}: ${YN[t[k]]||t[k]}`));
   if(p.k==='water'&&t.drinking_water==='no')D.append(E('p','Το νερό δεν είναι πόσιμο.','hi'));
@@ -564,27 +624,35 @@ function detail(p){if(!p)return;const D=$('pd'),t=p.t||{},own=mine.includes(p);D
   const w=E('div','','two'),x={n:p.n,c:p.c},s=E('button','Προσθήκη στάσης',N||A.to?'main':''),g=E('button','Προορισμός','main');
   s.onclick=()=>{$('poi').hidden=true;if(N){if(N.busy||!N.c)return say('Περίμενε λίγο και δοκίμασε ξανά.');const rem=N.r.steps.filter(q=>q.ty==='via').length-N.v;A.via.splice(A.via.length-rem,0,x);N.add=1;drawVia();return reroute(N.c)}
     if(!A.to)return say('Βάλε πρώτα προορισμό και μετά πρόσθεσε στάση.');A.via.push(x);if(O.fast){const q=v=>snap(O.fast,v.c,0,true).at;A.via.sort((a,b)=>q(a)-q(b))}drawVia();plan()};
-  g.onclick=()=>{$('poi').hidden=true;pick('to',x)};w.append(s);if(!N)w.append(g);D.append(w);
-  if(!N){const w2=E('div','','two'),e=E('button',own?'Επεξεργασία':'Αποθήκευση στα δικά μου');e.onclick=()=>edit(p);w2.append(e);if(own){const d=E('button','Διαγραφή','del');d.onclick=()=>{if(d.dataset.y){mine.splice(mine.indexOf(p),1);saveMine();b.click()}else{d.dataset.y=1;d.textContent='Σίγουρα διαγραφή;'}};w2.append(d)}D.append(w2)}D.hidden=false;$('pf').hidden=true;$('poi').hidden=false}
-function saveMine(){let ok=false;try{localStorage.setItem('mine',JSON.stringify(mine.map(({id,n,c,k,note,t})=>({id,n,c,k,note,t}))));ok=true}catch{say('Δεν ήταν δυνατή η αποθήκευση σε αυτή τη συσκευή.')}navigator.storage?.persist?.().catch?.(()=>{});groups();drawPoi();return ok}
+  g.onclick=()=>{$('poi').hidden=true;pick('to',x)};if(!p.ob){w.append(s);if(!N)w.append(g);D.append(w)}
+  if(!N){const w2=E('div','','two'),e=E('button',own?'Επεξεργασία':'Αποθήκευση στα δικά μου');e.onclick=()=>edit(p);w2.append(e);if(!own&&p.k==='own'){const q=E('button','Καταχώριση εμποδίου');q.onclick=()=>edit(p,true);w2.append(q)}if(own){const d=E('button','Διαγραφή','del');d.onclick=()=>{if(d.dataset.y){mine.splice(mine.indexOf(p),1);saveMine();b.click();if(p.ob&&A.to&&O.fast)plan()}else{d.dataset.y=1;d.textContent='Σίγουρα διαγραφή;'}};w2.append(d)}D.append(w2)}D.hidden=false;$('pf').hidden=true;$('poi').hidden=false}
+function saveMine(){let ok=false;try{localStorage.setItem('mine',JSON.stringify(mine.map(({id,n,c,k,note,t,ob})=>({id,n,c,k,note,t,ob}))));ok=true}catch{say('Δεν ήταν δυνατή η αποθήκευση σε αυτή τη συσκευή.')}navigator.storage?.persist?.().catch?.(()=>{});groups();drawPoi();return ok}
 const spot=e=>detail({n:'Σημείο στον χάρτη',c:[e.lngLat.lng,e.lngLat.lat],k:'own',w:`${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}`});
-function edit(p){const own=mine.includes(p),D=$('pd');D.innerHTML='<form><div class="hd"><h2></h2><button type="button" id="ec">Άκυρο</button></div><label>Όνομα<input id="en" maxlength="80"></label><label>Είδος<select id="ek"></select></label><label>Σημείωση<textarea id="et" rows="3" maxlength="500" placeholder="π.χ. ήσυχο, 3 θέσεις, νερό δίπλα"></textarea></label><button class="main" style="width:100%">Αποθήκευση</button></form>';
-  D.querySelector('h2').textContent=own?'Επεξεργασία σημείου':'Νέο δικό μου σημείο';const S=$('ek');S.append(new Option('Γενικό','own'));GR.slice(0,6).forEach((g,i)=>{const o=document.createElement('optgroup');o.label=g;for(const k in CAT)if(CAT[k][4]===i)o.append(new Option(CAT[k][0],k));S.append(o)});
-  $('en').value=p.n==='Σημείο στον χάρτη'||p.n==='Η θέση μου'?'':p.n;S.value=CAT[p.k]?p.k:'own';$('et').value=p.note||'';$('ec').onclick=()=>detail(p);
-  D.querySelector('form').onsubmit=e=>{e.preventDefault();const q=own?p:{id:Date.now().toString(36),c:p.c,t:p.t};Object.assign(q,{n:$('en').value.trim()||C(S.value)[0],k:S.value,note:$('et').value.trim(),w:p.w});if(!own)mine.push(q);if(saveMine())say('Αποθηκεύτηκε στα δικά μου σημεία.',2500);detail(q)};
+const obt=o=>o.block?'Δεν περνάω από εδώ':'Όριο: '+[o.h&&`ύψος ${fm(o.h)} μ.`,o.w&&`πλάτος ${fm(o.w)} μ.`,o.l&&`μήκος ${fm(o.l,1)} μ.`,o.m&&`βάρος ${fm(o.m,1)} t`].filter(Boolean).join(', ');
+function edit(p,ob){const own=mine.includes(p),D=$('pd');D.innerHTML='<form><div class="hd"><h2></h2><button type="button" id="ec">Άκυρο</button></div><label>Όνομα<input id="en" maxlength="80"></label><label>Είδος<select id="ek"></select></label><div id="eo" hidden><p class="mute">Βάλε το σημείο πάνω στον δρόμο που έχει το πρόβλημα. Σε χαμηλή γέφυρα, λίγο πριν από αυτήν, ώστε να μην αποκλειστεί και ο δρόμος που περνάει από πάνω.</p><div class="grid"><label>Ύψος έως (μ.)<input id="oh" inputmode="decimal"></label><label>Πλάτος έως (μ.)<input id="ow" inputmode="decimal"></label><label>Μήκος έως (μ.)<input id="ol" inputmode="decimal"></label><label>Βάρος έως (t)<input id="om" inputmode="decimal"></label></div><label class="ck"><input type="checkbox" id="ob"> Δεν περνάω από εδώ, ό,τι κι αν λέει</label><p id="oe" class="hi" role="alert"></p></div><label>Σημείωση<textarea id="et" rows="3" maxlength="500" placeholder="π.χ. ήσυχο, 3 θέσεις, νερό δίπλα"></textarea></label><button class="main" style="width:100%">Αποθήκευση</button></form>';
+  D.querySelector('h2').textContent=own?'Επεξεργασία σημείου':'Νέο δικό μου σημείο';const S=$('ek');S.append(new Option('Γενικό','own'),new Option('Εμπόδιο στον δρόμο','ob'));GR.slice(0,6).forEach((g,i)=>{const o=document.createElement('optgroup');o.label=g;for(const k in CAT)if(CAT[k][4]===i)o.append(new Option(CAT[k][0],k));S.append(o)});
+  $('en').value=p.n==='Σημείο στον χάρτη'||p.n==='Η θέση μου'?'':p.n;S.value=ob?'ob':CAT[p.k]||p.k==='ob'?p.k:'own';const eo=()=>{$('eo').hidden=S.value!=='ob'};S.onchange=eo;eo();for(const[i,k]of[['oh','h'],['ow','w'],['ol','l'],['om','m']])$(i).value=p.ob?.[k]?String(p.ob[k]).replace('.',','):'';$('ob').checked=!!p.ob?.block;$('et').value=p.note||'';$('ec').onclick=()=>detail(p);
+  D.querySelector('form').onsubmit=async e=>{e.preventDefault();let o,at=p.c;
+    if(S.value==='ob'){o={};for(const[i,k,a,b]of[['oh','h',1,6],['ow','w',1,6],['ol','l',2,30],['om','m',.5,60]]){const t=$(i).value.trim();if(!t)continue;const v=num(t);if(!(v>=a&&v<=b)){$('oe').textContent=`Βάλε τιμή από ${a} έως ${b}.`.replace('.5',',5');$(i).focus();return}o[k]=v}
+      if($('ob').checked)o.block=true;if(!Object.keys(o).length){$('oe').textContent='Βάλε τουλάχιστον ένα όριο ή διάλεξε «Δεν περνάω από εδώ».';return}
+      if(!p.ob){const bt=D.querySelector('form .main');bt.disabled=true;const q=await onRoad(p.c);if(!bt.isConnected)return;bt.disabled=false;if(q)at=q;else say('Δεν βρέθηκε δρόμος δίπλα στο σημείο. Έλεγξε τη θέση του στον χάρτη.',6000)}}
+    const q=own?p:{id:Date.now().toString(36),c:at,t:p.t};Object.assign(q,{n:$('en').value.trim()||C(S.value)[0],k:S.value,note:$('et').value.trim(),w:p.w,ob:o});if(!own)mine.push(q);if(saveMine())say('Αποθηκεύτηκε στα δικά μου σημεία.',2500);if(o&&A.to&&O.fast)return plan();detail(q)};
   D.hidden=false;$('pf').hidden=true;$('poi').hidden=false}
 $('mh').onclick=async()=>{try{me=await geo();putMe(me);map?.flyTo({center:me,zoom:15});edit({n:'Η θέση μου',c:me,k:'own',w:'η θέση μου'})}catch(e){say(e.message)}};
+async function onRoad(c){try{const w=last+1100-Date.now();if(w>0)await wait(w);last=Date.now();const j=await(await fetch(API.replace('/route','/locate')+'?json='+encodeURIComponent(JSON.stringify({locations:[{lat:c[1],lon:c[0]}],costing:'truck',verbose:false})))).json();
+  const P=(j[0]?.edges||[]).map(e=>[e.correlated_lon,e.correlated_lat]).sort((a,b)=>dist(a,c)-dist(b,c));return P[0]&&dist(P[0],c)<40?P[0]:null}catch{return null}}
 const xe=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
-$('mx').onclick=async()=>{if(!mine.length)return say('Δεν έχεις αποθηκευμένα σημεία.');const g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Trochodromos" xmlns="http://www.topografix.com/GPX/1/1">\n'+mine.map(p=>`<wpt lat="${p.c[1]}" lon="${p.c[0]}"><name>${xe(p.n)}</name>${p.note?`<desc>${xe(p.note)}</desc>`:''}<type>${xe(p.k)}</type></wpt>`).join('\n')+'\n</gpx>',f=new File([g],'simeia.gpx',{type:'application/gpx+xml'});
+$('mx').onclick=async()=>{if(!mine.length)return say('Δεν έχεις αποθηκευμένα σημεία.');const g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Trochodromos" xmlns="http://www.topografix.com/GPX/1/1">\n'+mine.map(p=>`<wpt lat="${p.c[1]}" lon="${p.c[0]}"><name>${xe(p.n)}</name>${p.ob?`<cmt>${xe(JSON.stringify(p.ob))}</cmt>`:''}${p.note?`<desc>${xe(p.note)}</desc>`:''}<type>${xe(p.k)}</type></wpt>`).join('\n')+'\n</gpx>',f=new File([g],'simeia.gpx',{type:'application/gpx+xml'});
   if(navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 $('mi').onclick=()=>$('mf').click();
-$('mf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const X=new DOMParser().parseFromString(await f.text(),'text/xml');let n=0;for(const w of X.getElementsByTagNameNS('*','wpt')){const c=[+w.getAttribute('lon'),+w.getAttribute('lat')],v=t=>w.getElementsByTagNameNS('*',t)[0]?.textContent.trim()||'',nm=v('name')||'Σημείο';if(!(Math.abs(c[0])<=180&&Math.abs(c[1])<=90)||!w.hasAttribute('lat')||mine.some(p=>p.n===nm&&dist(p.c,c)<15))continue;mine.push({id:Date.now().toString(36)+n,n:nm.slice(0,80),c,k:CAT[v('type')]?v('type'):'own',note:v('desc').slice(0,500)});n++}
+$('mf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const X=new DOMParser().parseFromString(await f.text(),'text/xml');let n=0;for(const w of X.getElementsByTagNameNS('*','wpt')){const c=[+w.getAttribute('lon'),+w.getAttribute('lat')],v=t=>w.getElementsByTagNameNS('*',t)[0]?.textContent.trim()||'',nm=v('name')||'Σημείο';if(!(Math.abs(c[0])<=180&&Math.abs(c[1])<=90)||!w.hasAttribute('lat')||mine.some(p=>p.n===nm&&dist(p.c,c)<15))continue;let ob;if(v('type')==='ob')try{const q=JSON.parse(v('cmt'));ob={};for(const k of['h','w','l','m'])if(q[k]>0)ob[k]=+q[k];if(q.block===true)ob.block=true;if(!Object.keys(ob).length)ob=undefined}catch{}
+    mine.push({id:Date.now().toString(36)+n,n:nm.slice(0,80),c,ob,k:ob?'ob':CAT[v('type')]?v('type'):'own',note:v('desc').slice(0,500)});n++}
   if(n)saveMine();say(n?`Προστέθηκαν ${n} σημεία.`:'Δεν βρέθηκαν νέα σημεία στο αρχείο.')};
 $('pb').onclick=()=>{groups();drawPoi();$('pr').hidden=!O[sel];$('pd').hidden=true;$('pf').hidden=false;$('poi').hidden=!$('poi').hidden};$('px').onclick=()=>$('poi').hidden=true;$('pa').onclick=()=>pois(false);$('pr').onclick=()=>pois(true);
 new ResizeObserver(()=>{if(innerWidth<760&&$('top').offsetHeight){const b=$('top').getBoundingClientRect().bottom;$('loc').style.top=b+10+'px';$('pb').style.top=b+66+'px';$('mb').style.top=b+122+'px'}else $('loc').style.top=$('pb').style.top=$('mb').style.top=''}).observe($('top'));
 setBase();vt();if(V.fresh)openVeh();
 if(window.maplibregl)initMap();else say('Ο χάρτης δεν φορτώθηκε. Έλεγξε τη σύνδεση και άνοιξε ξανά.',0);
-window.__app={A,pick,price,TOLLS,get O(){return O},get N(){return N}};
+window.__app={flex,A,pick,price,TOLLS,get O(){return O},get N(){return N}};
 }
 </script>
 </body></html>
