@@ -60,8 +60,8 @@ dialog .main{width:100%;margin-top:14px;min-height:50px}#err{color:var(--red);fo
 #spd{min-width:74px;text-align:center;font-size:36px;font-weight:800;line-height:1;margin-left:10px}#spd small{display:block;font-size:13px;font-weight:400;margin-top:2px}#sp.over{background:#c42a1c;color:#fff}#sp.over #lim2{box-shadow:0 0 0 3px #fff}#stop{background:var(--red);color:#fff;font-weight:800}
 html.night #stop{color:#10201a}
 #rec{position:absolute;right:12px;bottom:calc(96px + var(--b));background:var(--paper);box-shadow:0 2px 10px #0005}
-#pb{position:absolute;z-index:2;right:12px;top:calc(274px + var(--t));height:48px;background:var(--yellow);color:#10201a;font-weight:800;box-shadow:0 2px 10px #0005}
-@media(min-width:760px){#pb{top:70px}}
+#mu{position:absolute;z-index:4;right:12px;top:calc(274px + var(--t));height:48px;background:var(--yellow);color:#10201a;font-weight:800;box-shadow:0 2px 10px #0005}@media(min-width:760px){#mu{top:70px}}
+#mn{position:absolute;z-index:4;right:12px;width:min(320px,calc(100% - 24px));overflow:auto;background:var(--paper);border-radius:14px;padding:6px;box-shadow:0 4px 18px #0006}#mn button{display:block;width:100%;min-height:56px;text-align:left;background:none;border-radius:8px;font-weight:600;font-size:17px;padding:8px 14px}#mn button+button{border-top:1px solid var(--line)}#mn [hidden]{display:none}
 #poi{position:absolute;z-index:5;left:0;right:0;bottom:0;max-width:480px;max-height:62vh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:14px 14px calc(14px + var(--b));box-shadow:0 -4px 18px #0004}
 @media(min-width:760px){#poi{left:10px;bottom:10px;border-radius:18px}}
 .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hd h2{flex:1;margin:0;font-size:20px;line-height:1.2}
@@ -69,8 +69,7 @@ html.night #stop{color:#10201a}
 #cats{display:flex;flex-wrap:wrap;gap:8px}
 #pd label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}#pd input,#pd select,#pd textarea{display:block;width:100%;margin-top:4px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .two+.two{margin-top:8px}#pd .del{color:var(--red);font-weight:600}
-#mb{position:absolute;z-index:2;right:12px;top:calc(330px + var(--t));height:48px;background:var(--paper);font-weight:600;font-size:15px;box-shadow:0 2px 10px #0005}
-@media(min-width:760px){#mb{top:126px}}#cats button{display:flex;align-items:center;gap:7px;padding:0 12px 0 6px;font-size:15px;border:2px solid var(--line);background:none}#cats button[aria-pressed=true]{border-color:var(--green);background:var(--soft);font-weight:600}
+#cats button{display:flex;align-items:center;gap:7px;padding:0 12px 0 6px;font-size:15px;border:2px solid var(--line);background:none}#cats button[aria-pressed=true]{border-color:var(--green);background:var(--soft);font-weight:600}
 #cats svg,#pl svg{flex:none;width:30px;height:30px}.two{display:flex;gap:8px;margin:12px 0 4px}.two button{flex:1;line-height:1.2;padding:6px 10px}
 #pl{list-style:none;margin:8px 0 0;padding:0}#pl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:8px 0;line-height:1.3}#pl small{color:var(--mute);font-size:14px;display:block}
 #pd p{margin:0 0 6px}#pd .hi{color:var(--red);font-weight:600}#pd a{color:inherit}
@@ -79,7 +78,7 @@ html.night #stop{color:#10201a}
 @media(min-width:760px) and (orientation:landscape){
 :root{--col:clamp(340px,36vw,520px)}
 button{min-height:56px;font-size:18px}.row input{height:56px;font-size:19px}#veh{font-size:16px}
-#loc{width:60px;height:60px;top:14px}#pb{top:84px;height:60px;font-size:19px}#mb{top:154px;height:60px;font-size:17px}
+#loc{width:60px;height:60px;top:14px}#mu{top:84px;height:60px;font-size:19px}#mn button{font-size:19px;min-height:60px}
 #top,#sheet{width:var(--col);max-width:none}#hits button{padding:13px 14px;font-size:18px}
 #tl button,#hw button{font-size:16px}
 #poi{left:auto;right:10px;top:10px;bottom:10px;width:var(--col);max-width:none;max-height:none}#cats button,#gr button{font-size:17px}
@@ -95,7 +94,7 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
 #dlg .grid{grid-template-columns:repeat(4,1fr)}.grid input,.grid select{height:48px}
 #turn{grid-template-columns:68px 1fr;padding:12px}#turn svg{width:68px;height:68px}#td{font-size:42px}#ti{font-size:20px}
 #bar{padding:10px}#eta{font-size:26px}#bar button{min-height:56px}#sp{bottom:102px}#lim2{width:74px;height:74px;font-size:29px}#spd{font-size:42px}}
-@media(min-width:700px) and (orientation:portrait){button{min-height:58px;font-size:18px}.row input{height:58px;font-size:19px}#top,#sheet,#poi{max-width:620px}#dlg .grid{grid-template-columns:1fr 1fr 1fr}#td{font-size:52px}#ti{font-size:26px}#eta{font-size:32px}#sp{bottom:calc(112px + var(--b))}#lim2{width:88px;height:88px;font-size:34px}#spd{font-size:50px;min-width:100px}}
+@media(min-width:700px) and (orientation:portrait){#mu{top:82px}button{min-height:58px;font-size:18px}.row input{height:58px;font-size:19px}#top,#sheet,#poi{max-width:620px}#dlg .grid{grid-template-columns:1fr 1fr 1fr}#td{font-size:52px}#ti{font-size:26px}#eta{font-size:32px}#sp{bottom:calc(112px + var(--b))}#lim2{width:88px;height:88px;font-size:34px}#spd{font-size:50px;min-width:100px}}
 #hi{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:6px;padding:20px;text-align:center;background:#04142b;color:#fff;transition:opacity .4s}#hi.off{opacity:0;pointer-events:none}
 #hi img{width:min(84vw,68vh,720px);height:auto;margin-bottom:8px}#hi b{font-size:clamp(28px,6vmin,60px);line-height:1.1;font-weight:800}#hi span{font-size:clamp(20px,3.8vmin,36px);color:#f5c266}
 #sh{position:sticky;top:-14px;z-index:2;background:var(--paper);margin:-14px -14px 6px;padding:12px 14px 8px}#sh button{font-weight:600}#sh h2{font-size:18px}
@@ -103,13 +102,9 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
 #ab{width:100%;margin:4px 0 8px;font-weight:600;text-align:left;border:2px solid var(--yellow);background:none;padding:8px 12px;line-height:1.3}
 #wx{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}#wx .hd{margin-bottom:6px}#wx h2{font-size:18px}#wd{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:0 8px;max-width:46%}#wm{margin:0 0 6px;font-weight:600}#wm.hi{color:var(--red)}
 #wl{list-style:none;margin:0;padding:0}#wl button{width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;text-align:left;line-height:1.3;align-items:center}#wl b{font-size:20px}#wl small{display:block;color:var(--mute);font-size:14px}#wl .hi{color:var(--red);font-weight:600}#wx a,#cb a{color:inherit}
-#cn{position:absolute;z-index:2;right:12px;top:calc(386px + var(--t));height:48px;background:var(--paper);font-weight:600;font-size:15px;box-shadow:0 2px 10px #0005}@media(min-width:760px){#cn{top:182px}}
-@media(min-width:760px) and (orientation:landscape){#cn{top:224px;height:60px;font-size:17px}}
 #cd .hd{position:sticky;top:-18px;background:var(--paper);margin:-18px -18px 10px;padding:14px 18px 8px;z-index:1}
 #cs{width:100%;height:52px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:18px;font-weight:600;margin-bottom:10px}#cb h3{margin:14px 0 4px;font-size:17px}#cb p{margin:0 0 6px}#cb ul{margin:4px 0 8px;padding-left:20px}#cb li{margin-bottom:5px}#cb .me2{border:2px solid var(--green);border-radius:10px;padding:10px 12px}
 
-#of{position:absolute;z-index:2;right:12px;top:calc(442px + var(--t));height:48px;background:var(--paper);font-weight:600;font-size:15px;box-shadow:0 2px 10px #0005}@media(min-width:760px){#of{top:238px}}
-@media(min-width:760px) and (orientation:landscape){#of{top:294px;height:60px;font-size:17px}}
 #od h3{margin:16px 0 2px;font-size:17px}#od p{margin:0 0 8px}#od>button,#or>button{width:100%;margin-top:0}#om2{font-weight:600;margin-top:12px!important}#opr{width:100%;height:14px;accent-color:var(--green)}ul.dl{list-style:none;margin:6px 0;padding:0}ul.dl li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}ul.dl span{flex:1;min-width:0}ul.dl small{display:block;color:var(--mute);font-size:14px}ul.dl .main{width:auto;margin:0;min-height:44px}ul.dl button{font-size:15px;padding:0 10px}
 #cd .hd,#od .hd{position:sticky;top:-18px;background:var(--paper);margin:-18px -18px 10px;padding:14px 18px 8px;z-index:1}#wr a{color:inherit}
 </style>
@@ -125,7 +120,8 @@ body:has(#sheet:not([hidden])) #top #veh{display:none}#sheet{max-height:calc(100
   <button type="button" id="veh"><span id="vt"></span><b>Όχημα</b></button>
 </form>
 <button id="loc" aria-label="Η θέση μου"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button>
-<button id="pb">Σημεία</button><button id="mb"></button><button id="cn">Χώρες</button><button id="of" hidden>Κατέβασμα χαρτών</button>
+<button id="mu" aria-expanded="false" aria-controls="mn">Menu</button>
+<div id="mn" hidden><button id="pb">Σημεία ενδιαφέροντος</button><button id="mb"></button><button id="of" hidden>Κατέβασμα χαρτών</button><button id="cn">Χώρες: διόδια και κανόνες</button></div>
 <section id="poi" hidden aria-label="Σημεία ενδιαφέροντος">
   <div id="pf"><div class="hd"><h2>Σημεία ενδιαφέροντος</h2><button id="px">Κλείσιμο</button></div>
     <div id="gr"></div><div id="cats"></div>
@@ -349,7 +345,11 @@ setInterval(()=>theme(),60000);
 // ── Χάρτης
 let base=[],topo=store('topo')!==false,bad_=0;
 let net=navigator.onLine!==false;
-function setBase(){$('mb').textContent=topo?'Απλός χάρτης':'Τοπογραφικός';if(!map?.getLayer('topo'))return;map.setLayoutProperty('topo','visibility',topo&&net?'visible':'none');for(const[id,v]of base)map.setLayoutProperty(id,'visibility',topo&&net?'none':v)}
+// Ένα κουμπί για σημεία και χάρτες. Ανοίγει κάτω από το κουμπί, ή πιο ψηλά αν δεν χωράει.
+function menu(o){const m=$('mn'),b=$('mu');m.hidden=!o;b.setAttribute('aria-expanded',!!o);b.textContent=o?'Κλείσιμο':'Menu';if(!o)return;m.style.maxHeight=innerHeight-20+'px';const t=b.getBoundingClientRect().bottom+8,f=innerHeight-t-10>=m.offsetHeight;m.style.top=(f?t:Math.max(10,innerHeight-10-m.offsetHeight))+'px';m.style.right=f?'':innerWidth-b.getBoundingClientRect().left+8+'px'}
+$('mu').onclick=()=>menu($('mn').hidden);$('mn').addEventListener('click',()=>menu(false));
+document.addEventListener('pointerdown',e=>{if(!$('mn').hidden&&!e.target.closest('#mn,#mu'))menu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function setBase(){$('mb').textContent=topo?'Απλός χάρτης':'Τοπογραφικός χάρτης';if(!map?.getLayer('topo'))return;map.setLayoutProperty('topo','visibility',topo&&net?'visible':'none');for(const[id,v]of base)map.setLayoutProperty(id,'visibility',topo&&net?'none':v)}
 for(const e of['online','offline'])addEventListener(e,()=>{net=e==='online';bad_=0;setBase();if(!net)say('Χωρίς internet: δείχνω τον χάρτη που έχεις κατεβάσει.',5000)});
 $('mb').onclick=()=>{if(!net)return say('Ο τοπογραφικός χάρτης χρειάζεται internet.');topo=!topo;bad_=0;store('topo',topo);setBase()};
 let map,ready=false,me=null,meMk,A={from:null,to:null,via:[]},mk={};
@@ -733,13 +733,13 @@ const speak=t=>{if(mute)return;if(APP)return APP.speak(t);if(!window.speechSynth
 const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(N&&!document.hidden)wake()});
 function begin(sim){const r=O[sel];if(!r)return;job++;N={r,i:0,v:0,k:1,said:{},off:0,follow:true,sim,kind:sel};
-  for(const x of['top','sheet','loc','pb','mb','cn','of','poi'])$(x).hidden=true;$('nav').hidden=false;$('msg').hidden=true;$('rec').hidden=true;show();wake();speak('Ξεκινάμε. '+r.steps[0].t);
+  menu(false);for(const x of['top','sheet','loc','mu','poi'])$(x).hidden=true;$('nav').hidden=false;$('msg').hidden=true;$('rec').hidden=true;show();wake();speak('Ξεκινάμε. '+r.steps[0].t);
   if(sim){let d=0;N.t=setInterval(()=>{d+=sim;if(d>=N.r.len)d=N.r.len;const p=along(N.r,d);tick(p.c,p.h,22)},500)}
   else N.w=navigator.geolocation?.watchPosition(p=>{if(p.coords.accuracy<80){const f=motion(p);tick(f.c,f.h,f.v)}},e=>say(e.code===1?'Δεν έχει δοθεί άδεια τοποθεσίας.':'Χάθηκε το σήμα GPS.',6000),{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
 function motion(p){const c=[p.coords.longitude,p.coords.latitude],q=N.lp,dt=q?(p.timestamp-q.t)/1000:0;let v=p.coords.speed,h=p.coords.heading;if(h!=null&&Number.isNaN(h))h=null;
   if(q&&dt>=.5){const d=dist(q.c,c);if(v==null)v=d<3?0:Math.min(60,.5*(q.v??d/dt)+.5*d/dt);if(h==null)h=d>5?brg(q.c,c):q.h}else if(q){v??=q.v;h??=q.h}
   if(!q||dt>=.5)N.lp={c,t:p.timestamp,v,h};return{c,h:h??null,v:v||0}}
-function end(){if(!N)return;clearInterval(N.t);if(N.w!=null)navigator.geolocation.clearWatch(N.w);N=null;lock?.release?.().catch(()=>{});hush();$('nav').hidden=true;for(const x of['top','loc','pb','mb','cn'])$(x).hidden=false;$('of').hidden=!APP?.mapList;$('poi').hidden=true;map?.easeTo({pitch:0,bearing:0});if(O[sel]){panel();fit();refine(job)}}
+function end(){if(!N)return;clearInterval(N.t);if(N.w!=null)navigator.geolocation.clearWatch(N.w);N=null;lock?.release?.().catch(()=>{});hush();$('nav').hidden=true;for(const x of['top','loc','mu'])$(x).hidden=false;$('poi').hidden=true;map?.easeTo({pitch:0,bearing:0});if(O[sel]){panel();fit();refine(job)}}
 const along=(r,d)=>{let i=1;while(i<r.cum.length-1&&r.cum[i]<d)i++;const a=r.c[i-1],b=r.c[i],q=(d-r.cum[i-1])/(r.cum[i]-r.cum[i-1]||1);return{c:[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],h:brg(a,b)}};
 function snap(r,c,i0,all,cap=1e9){let B={d:1e9};const s=all?1:Math.max(1,i0-15),lim=all?1e9:Math.min(cap,r.cum[i0]+3000);const kx=Math.cos(c[1]*rad);
   for(let i=s;i<r.c.length&&r.cum[i-1]<lim;i++){const a=r.c[i-1],b=r.c[i],dx=(b[0]-a[0])*kx,dy=b[1]-a[1],px=(c[0]-a[0])*kx,py=c[1]-a[1],L=dx*dx+dy*dy,q=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0,p=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],d=dist(c,p);if(d<B.d)B={d,i,at:r.cum[i-1]+(r.cum[i]-r.cum[i-1])*q,c:p,h:brg(a,b)}}return B}
@@ -891,7 +891,7 @@ $('mf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     mine.push({id:Date.now().toString(36)+n,n:nm.slice(0,80),c,ob,k:ob?'ob':CAT[v('type')]?v('type'):'own',note:v('desc').slice(0,500)});n++}
   if(n)saveMine();say(n?`Προστέθηκαν ${n} σημεία.`:'Δεν βρέθηκαν νέα σημεία στο αρχείο.')};
 $('pb').onclick=()=>{groups();drawPoi();$('pr').hidden=!O[sel];$('pd').hidden=true;$('pf').hidden=false;$('poi').hidden=!$('poi').hidden};$('px').onclick=()=>$('poi').hidden=true;$('pa').onclick=()=>pois(false);$('pr').onclick=()=>pois(true);
-new ResizeObserver(()=>{if(innerWidth<760&&$('top').offsetHeight){const b=$('top').getBoundingClientRect().bottom;$('loc').style.top=b+10+'px';$('pb').style.top=b+66+'px';$('mb').style.top=b+122+'px';$('cn').style.top=b+178+'px';$('of').style.top=b+234+'px'}else $('of').style.top=$('cn').style.top=$('loc').style.top=$('pb').style.top=$('mb').style.top=''}).observe($('top'));
+new ResizeObserver(()=>{if(innerWidth<760&&$('top').offsetHeight){const b=$('top').getBoundingClientRect().bottom;$('loc').style.top=b+10+'px';$('mu').style.top=b+66+'px'}else $('loc').style.top=$('mu').style.top='';if(!$('mn').hidden)menu(true)}).observe($('top'));
 setBase();vt();theme();$('of').hidden=!APP?.mapList;natRef();let hi=0;const go1=()=>{if(hi)return;hi=1;$('hi').classList.add('off');setTimeout(()=>$('hi').remove(),450);const nx=()=>{if(V.fresh)openVeh()};if(store('warn')===1)return nx();$('wok').onclick=()=>{store('warn',1);$('wr').close()};$('wr').addEventListener('close',nx,{once:true});$('wr').showModal()};$('hi').onclick=go1;setTimeout(go1,2500);
 if(window.maplibregl)initMap();else say('Ο χάρτης δεν φορτώθηκε. Έλεγξε τη σύνδεση και άνοιξε ξανά.',0);
 window.__app={sunUp,enc,dec,thin,A,pick,price,TOLLS,get O(){return O},get N(){return N}};
