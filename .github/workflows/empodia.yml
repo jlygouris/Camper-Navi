@@ -1,0 +1,57 @@
+name: Εμπόδια ομάδας
+# Μαζεύει τα εγκεκριμένα εμπόδια (φάκελος empodia) σε ένα αρχείο, που το διαβάζουν όλες οι εφαρμογές.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['empodia/**', '.github/workflows/empodia.yml']
+permissions:
+  contents: write
+concurrency:
+  group: empodia
+  cancel-in-progress: true
+jobs:
+  list:
+    name: Λίστα εμποδίων
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p pub
+          python3 - <<'PYEND'
+          import json,re,time,pathlib
+          L=[];bad=[]
+          for f in sorted(pathlib.Path('empodia').glob('*.json')):
+              try:
+                  q=json.loads(f.read_text('utf8'));c=[round(float(x),6) for x in q['c']];o={}
+                  assert re.fullmatch('[a-z0-9]{6,24}',q['id']) and f.stem==q['id'],'όνομα αρχείου'
+                  assert len(c)==2 and abs(c[0])<=180 and abs(c[1])<=85,'θέση'
+                  for k,a,b in(('h',1,6),('w',1,6),('l',2,30),('m',.5,60)):
+                      v=q['ob'].get(k)
+                      if v is not None:
+                          assert a<=float(v)<=b,'όριο '+k
+                          o[k]=float(v)
+                  if not o:
+                      assert q['ob'].get('block') is True,'χωρίς όριο'
+                      o['block']=True
+                      if q['ob'].get('x'):
+                          if q['ob']['x']<time.time()*1000:continue
+                          o['x']=int(q['ob']['x'])
+                  t=lambda s,n:' '.join(str(s or '').split())[:n]
+                  L.append({'id':q['id'],'n':t(q.get('n'),80),'c':c,'ob':o,'note':t(q.get('note'),300)})
+              except Exception as e:
+                  bad.append(f.name);print(f'::warning::{f.name}: {e}')
+          json.dump(L,open('pub/empodia.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+          print('Στη λίστα:',len(L),'| με λάθος:',len(bad))
+          PYEND
+          cd pub
+          git init -q -b empodia
+          git config user.name data-bot
+          git config user.email data-bot@users.noreply.github.com
+          git add -A
+          git commit -qm "Εμπόδια ομάδας"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" empodia
