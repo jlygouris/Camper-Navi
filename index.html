@@ -16,7 +16,7 @@
 :root{--green:#00623a;--deep:#003f25;--yellow:#ffd500;--ink:#10201a;--paper:#fff;--soft:#eaf1ed;--mute:#4d6158;--red:#c42a1c;--line:#cfdcd5;--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
 html.night{color-scheme:dark;--ink:#eef5f1;--paper:#12211a;--soft:#1e3329;--mute:#a9bdb3;--red:#ff8475;--line:#345043}
 html.night .maplibregl-canvas{filter:brightness(.62) contrast(1.05)}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}@media (display-mode:standalone){html,body{height:100vh}}
 body{font:16px/1.45 Commissioner,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--soft)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:1px}[hidden]{display:none!important}
@@ -78,7 +78,7 @@ html.night #stop{color:#10201a}
 #pl{list-style:none;margin:8px 0 0;padding:0}#pl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:8px 0;line-height:1.3}#pl small{color:var(--mute);font-size:14px;display:block}
 #pd p{margin:0 0 6px}#pd .hi{color:var(--red);font-weight:600}#pd a{color:inherit}
 #vias{margin:0 0 8px}#vias div{display:flex;align-items:center;gap:8px;font-size:15px}#vias span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vias button{background:var(--deep);color:#fff}
-.me{width:30px;height:30px}.maplibregl-ctrl-attrib{font-size:11px}
+.me{width:30px;height:30px}.maplibregl-ctrl-attrib{font-size:11px}@media(min-width:760px) and (orientation:landscape){body:has(#nav:not([hidden])) .maplibregl-ctrl-bottom-right{right:150px}}
 @media(min-width:760px) and (orientation:landscape){
 :root{--col:clamp(340px,36vw,520px)}
 button{min-height:56px;font-size:18px}.row input{height:56px;font-size:19px}#veh{font-size:16px}
@@ -483,22 +483,28 @@ async function offFind(q,b){const t=nrm(q).trim(),W=t.split(/\s+/),R=[],seen=new
   for(const k of NMP)for(const p of await placeFile(k))add(p.slice(3),PLN[p[2]]+', '+MNAME(k),[p[0],p[1]],p[2]===5?1:p[2]);
   if(NMP.includes('GR'))for(const k of Object.keys(CAT))for(const p of await poiFile(k)||[])if(p[2].name)add([p[2]['name:el']||p[2].name,p[2].name],CAT[k][0],[p[0],p[1]],4);
   return R.sort((a,b)=>a.o-b.o||a.d-b.d).slice(0,8)}
+// Πόλεις και χωριά με αυτό το όνομα, πάντα πριν από τις οδούς: «Θεσσαλονίκη» είναι η πόλη, όχι η οδός Θεσσαλονίκης της κοντινότερης πόλης
+async function cities(q,b){const t=nrm(q).trim(),u=t.length>4?t.replace(/σ$/,''):t,R=[];if(t.length<3)return R;
+  for(const k of new Set(['GR',...NMP]))for(const p of await Promise.race([placeFile(k),new Promise(r=>setTimeout(()=>r([]),2500))])){if(p[2]===3||p[2]===4)continue;let m=9;for(const n of p.slice(3)){const x=nrm(n);m=Math.min(m,x===t||x===u?0:x.startsWith(t)?1:9)}if(m<9)R.push({n:p[3],s:PLN[p[2]]+', '+MNAME(k),c:[p[0],p[1]],o:m*10+(p[2]===5?1:p[2]),d:dist([p[0],p[1]],b)})}
+  return R.sort((a,b)=>a.o-b.o||a.d-b.d).slice(0,4)}
 async function find(q,enter){
   const c=q.match(/^\s*(-?\d+[.]\d+)\s*[, ]\s*(-?\d+[.]\d+)\s*$/);if(c)return[{n:q.trim(),s:'Συντεταγμένες',c:[+c[2],+c[1]]}];
   const b=me||(map?map.getCenter().toArray():[23.7,38]);
   if(!net&&APP?.ask)return offFind(q,b);
-  try{const r=await fetch(`https://photon.komoot.io/api/?limit=6&lat=${b[1].toFixed(2)}&lon=${b[0].toFixed(2)}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout?.(8000)});if(!r.ok)throw 0;
-    return(await r.json()).features.map(f=>{const p=f.properties;return{n:p.name||[p.street,p.housenumber].filter(Boolean).join(' '),s:[p.name&&p.street,p.city||p.county,p.state,p.country].filter(Boolean).join(', '),c:f.geometry.coordinates}})}
-  catch{if(NMP.length){const L=await offFind(q,b);if(L.length)return L}if(!enter)return null; // το Nominatim δεν επιτρέπει αυτόματη συμπλήρωση: μόνο με Enter
+  const T=await cities(q,b);
+  try{const r=await fetch(`https://photon.komoot.io/api/?limit=10&lat=${b[1].toFixed(2)}&lon=${b[0].toFixed(2)}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout?.(8000)});if(!r.ok)throw 0;
+    const F=(await r.json()).features.map(f=>{const p=f.properties,pl=p.osm_key==='place'&&p.type!=='house',i=['city','town','village'].indexOf(p.osm_value),n=p.name||[p.street,p.housenumber].filter(Boolean).join(' '),kd=pl?PLN[i<0?4:i]:p.type==='street'||p.osm_key==='highway'?'Οδός':'',w=p.city||p.county;return{n,s:[kd,p.name&&p.street,w!==p.name&&w,p.state,p.country].filter(Boolean).join(', '),c:f.geometry.coordinates,pl,t:pl?'':w!==p.name&&w||''}});
+    return[...T,...F.filter(x=>!T.some(y=>dist(x.c,y.c)<(x.pl?6000:0))).sort((x,y)=>!!y.pl-!!x.pl)].slice(0,8)}
+  catch{if(T.length)return T;if(NMP.length){const L=await offFind(q,b);if(L.length)return L}if(!enter)return null; // το Nominatim δεν επιτρέπει αυτόματη συμπλήρωση: μόνο με Enter
     const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=el&q='+encodeURIComponent(q));if(!r.ok)throw Error();
     return(await r.json()).map(x=>({n:x.name||x.display_name.split(',')[0],s:x.display_name,c:[+x.lon,+x.lat]}))}}
 async function search(k,enter){field=k;const q=$(k).value.trim(),id=++sq,H=$('hits');if(q.length<3){H.hidden=true;return}
   let r;try{r=await find(q,enter)}catch{r='x'}if(id!==sq)return;H.replaceChildren();H.hidden=false;
   if(!r||r==='x'||!r.length){const p=document.createElement('p');p.textContent=!r?'Πάτησε «Αναζήτηση» στο πληκτρολόγιο.':r==='x'?'Η αναζήτηση δεν απαντά. Κράτα πατημένο ένα σημείο στον χάρτη για να το βάλεις προορισμό.':!net&&NMP.length?'Δεν βρέθηκε. Χωρίς internet βρίσκω πόλεις, χωριά και σημεία, όχι οδούς.':'Δεν βρέθηκε. Δοκίμασε και το όνομα της πόλης.';H.append(p);return}
-  for(const x of r){const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.append(x.n,document.createElement('br'),s);s.textContent=x.s;b.onclick=()=>pick(k,x);H.append(b)}}
+  for(const x of r){const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.append(x.n,document.createElement('br'),s);s.textContent=x.s+(me?' · '+km(dist(x.c,me)):'');b.onclick=()=>pick(k,x);H.append(b)}}
 for(const k of['from','to']){$(k).oninput=()=>{A[k]=null;clearTimeout(st);st=setTimeout(()=>search(k),450)};$(k).onfocus=e=>e.target.select();$(k).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(st);search(k,true)}}}
 $('top').onsubmit=e=>e.preventDefault();
-function pick(k,x){sq++;clearTimeout(st);A[k]=x;$(k).value=x.n;$('hits').hidden=true;document.activeElement?.blur();pin(k,x.c);if(A.to)plan();else map?.flyTo({center:x.c,zoom:11})}
+function pick(k,x){sq++;clearTimeout(st);A[k]=x;if(x.t&&!x.n.includes(x.t))x.n+=', '+x.t;$(k).value=x.n;$('hits').hidden=true;document.activeElement?.blur();pin(k,x.c);if(A.to)plan();else map?.flyTo({center:x.c,zoom:11})}
 $('swap').onclick=async()=>{if(!A.from&&!$('from').value&&A.to){try{A.from={c:await geo(),n:'Η θέση μου'}}catch(e){return say(e.message)}}[A.from,A.to]=[A.to,A.from];A.via.reverse();drawVia();for(const k of['from','to']){$(k).value=A[k]?.n||'';pin(k,A[k]?.c)}if(A.to)plan()};
 
 // ── Δρομολόγηση
@@ -539,7 +545,7 @@ async function route1(from,to,ex=[],o={}){
 function parse(r){
   const c=dec(r.geometry),cum=[0];for(let i=1;i<c.length;i++)cum[i]=cum[i-1]+dist(c[i-1],c[i]);
   const steps=[],b=[];
-  for(const leg of r.legs)for(const s of leg.steps){const X=s.intersections||[];steps.push({at:cum[X[0]?.geometry_index??0]??0,t:s.maneuver.instruction,ty:s.maneuver.type,mo:s.maneuver.modifier||'',d:s.duration||0});
+  for(const leg of r.legs)for(const s of leg.steps){const X=s.intersections||[];steps.push({at:cum[X[0]?.geometry_index??0]??0,t:String(s.maneuver.instruction||'').replace(/(\d+)ηη/g,'$1η'),ty:s.maneuver.type,mo:s.maneuver.modifier||'',d:s.duration||0});
     for(const x of X)if(x.toll_collection)b.push({c:x.location,at:cum[x.geometry_index]||0,mw:(x.classes||[]).includes('motorway')})}
   const sp=[];(r.legs[0]?.annotation?.maxspeed||[]).forEach((m,i)=>{const v=m.speed?Math.round(m.unit==='mph'?m.speed*1.609:m.speed):null;if(!sp.length||sp.at(-1).v!==v)sp.push({at:cum[i]||0,v})});
   const tolls=[];let nao=false;
@@ -684,8 +690,8 @@ async function roadCheck(){const r=O[sel],M=$('hm'),id=job,live=()=>id===job&&O[
     for(const x of runs(E,e=>e.k>0&&Math.max(e.up,e.dn)>=10?Math.max(e.up,e.dn):0,150,60))add(x,`Απότομη κλίση έως ${Math.round(x.v)}%`,x.v>=15);
     const S=runs(E,e=>e.k>=2,30,40),small=S.reduce((a,x)=>a+x.to-x.at,0);let note='';
     if(S.length){M.textContent='Ψάχνω καταχωρισμένα πλάτη δρόμων…';try{const z=await widths(S);if(!live())return;W.push(...z.W);note=z.known<small*.9?` Πλάτος υπάρχει καταχωρισμένο μόνο για ${km(z.known)} από τα ${km(small)} μικρών δρόμων.`:''}catch{if(!live())return;note=net?' Τα πλάτη δεν ελέγχθηκαν, γιατί η υπηρεσία σημείων δεν απάντησε.':' Τα πλάτη ελέγχονται μόνο με internet.'}}
-    const bad=W.filter(w=>w.bad).length;M.textContent=RC.map((n,k)=>K[k]>50?`${n} ${km(K[k])}`:'').filter(Boolean).join(' · ')+'. '+(bad?`${bad} ${bad===1?'σημείο θέλει':'σημεία θέλουν'} προσοχή.`:'Δεν βρέθηκε στενό που να ξέρουμε.')+note+(E.lost>500?` Δεν ελέγχθηκαν ${km(E.lost)}.`:'');
-    W.sort((a,b)=>!!b.bad-!!a.bad||a.at-b.at);for(const w of W.slice(0,30)){const li=document.createElement('li'),b=document.createElement('button'),m=document.createElement('small');b.className='t'+(w.bad?' bad':'');m.textContent=[w.n,`στο ${fm(w.at/1000,0)}ο km`,`για ${km(w.m)}`].filter(Boolean).join(' · ');b.append(w.t,m);b.onclick=()=>map?.flyTo({center:w.c,zoom:16,padding:{top:0,left:0,right:0,bottom:innerWidth<760?innerHeight*.45:0}});const a=document.createElement('button');a.textContent='Απόφυγε';a.onclick=()=>{HX.push({c:w.c,r:15});plan()};li.append(b,a);$('hw').append(li);
+    const bad=W.filter(w=>w.bad).length;M.textContent=RC.map((n,k)=>K[k]>50?`${n} ${km(K[k])}`:'').filter(Boolean).join(' · ').replace(/\.$/,'')+'. '+(bad?`${bad} ${bad===1?'σημείο θέλει':'σημεία θέλουν'} προσοχή.`:'Δεν βρέθηκε στενό που να ξέρουμε.')+note+(E.lost>500?` Δεν ελέγχθηκαν ${km(E.lost).replace(/\.$/,'')}.`:'');
+    W.sort((a,b)=>!!b.bad-!!a.bad||a.at-b.at);for(const w of W.slice(0,30)){const li=document.createElement('li'),b=document.createElement('button'),m=document.createElement('small');b.className='t'+(w.bad?' bad':'');m.textContent=[w.n,w.at<500?'στην αρχή':`στο ${fm(w.at/1000,0)}ο km`,`για ${km(w.m)}`].filter(Boolean).join(' · ');b.append(w.t,m);b.onclick=()=>map?.flyTo({center:w.c,zoom:16,padding:{top:0,left:0,right:0,bottom:innerWidth<760?innerHeight*.45:0}});const a=document.createElement('button');a.textContent='Απόφυγε';a.onclick=()=>{HX.push({c:w.c,r:15});plan()};li.append(b,a);$('hw').append(li);
       if(w.bad&&map){const d=document.createElement('div');d.className='wm';d.textContent='!';d.title=w.t;hm.push(new maplibregl.Marker({element:d}).setLngLat(w.c).addTo(map))}}}
   catch(e){if(live())M.textContent=e.message}finally{$('hb').disabled=false}}
 new MutationObserver(()=>{if($('hm').textContent)requestAnimationFrame(()=>$('hm').scrollIntoView({block:'nearest'}))}).observe($('hm'),{childList:true,characterData:true,subtree:true});
@@ -715,7 +721,7 @@ $('cs').onchange=()=>country($('cs').value);$('cx').onclick=()=>$('cd').close();
 // ── Καιρός στην ώρα που θα περνάς (Open-Meteo, χωρίς κλειδί, για μη εμπορική χρήση)
 const WMO=c=>c===0?'Αίθριος':c<=2?'Λίγα σύννεφα':c===3?'Συννεφιά':c<=48?'Ομίχλη':c<=55?'Ψιχάλες':/^(56|57|66|67)$/.test(c)?'Παγωμένη βροχή':c===61?'Ασθενής βροχή':c===63?'Βροχή':c===65?'Ισχυρή βροχή':c<=77?'Χιόνι':c<=82?'Μπόρες':c<=86?'Χιόνι':'Καταιγίδα';
 const WC=new Map(),PN=new Map();let wj=0;
-async function town(c){const k=c.map(x=>x.toFixed(2)).join();if(PN.has(k))return PN.get(k);try{const r=await fetch(`https://photon.komoot.io/reverse?lon=${c[0].toFixed(4)}&lat=${c[1].toFixed(4)}&limit=1&radius=10`,{signal:AbortSignal.timeout?.(6000)});if(!r.ok)return'';const p=(await r.json()).features?.[0]?.properties||{},n=p.city||p.town||p.village||p.district||p.county||p.name||'';PN.set(k,n);return n}catch{return''}}
+async function town(c){const k=c.map(x=>x.toFixed(2)).join();if(PN.has(k))return PN.get(k);try{const r=await fetch(`https://photon.komoot.io/reverse?lon=${c[0].toFixed(4)}&lat=${c[1].toFixed(4)}&limit=1&radius=10`,{signal:AbortSignal.timeout?.(6000)});if(!r.ok)return'';const p=(await r.json()).features?.[0]?.properties||{},n=(p.city||p.town||p.village||p.district||p.county||p.name||'').replace(/^(Δημοτική Ενότητα|Δημοτική Κοινότητα|Τοπική Κοινότητα|Κοινότητα|Δήμος)\s+/,'');PN.set(k,n);return n}catch{return''}}
 async function weather(){const id=++wj,r=O[sel],M=$('wm'),L=$('wl');if(!r)return;$('wx').hidden=false;L.replaceChildren();M.className='';M.textContent='Φέρνω τον καιρό…';
   const n=Math.min(9,Math.max(1,Math.round(r.len/50000))),P=[];for(let i=0;i<=n;i++){const x=r.len*i/n;P.push({x,c:along(r,x).c,s:tAt(r,x)})}
   const q='latitude='+P.map(p=>p.c[1].toFixed(2))+'&longitude='+P.map(p=>p.c[0].toFixed(2));let J=WC.get(q);
@@ -950,7 +956,7 @@ $('mx').onclick=async()=>{if(!mine.length)return say('Δεν έχεις αποθ
   if(navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 $('mi').onclick=()=>$('mf').click();
 $('tmb').onclick=()=>{tmOn=!tmOn;store('teamOn',tmOn);if(tmOn){ign=[];store('teamIgn',ign);teamLoad()}tmBtn();drawPoi();say(tmOn?'Οι διαδρομές αποφεύγουν και τα εμπόδια της ομάδας.':'Τα εμπόδια της ομάδας δεν μετράνε πια στις διαδρομές σου.');if(A.to&&O.fast&&!N)plan()};
-tmBtn();setTimeout(teamLoad,1500);setInterval(teamLoad,18e5);addEventListener('online',()=>setTimeout(teamLoad,2000));addEventListener('hashchange',shared);
+tmBtn();setTimeout(teamLoad,1500);setTimeout(()=>placeFile('GR'),2500);setInterval(teamLoad,18e5);addEventListener('online',()=>setTimeout(teamLoad,2000));addEventListener('hashchange',shared);
 $('mf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const X=new DOMParser().parseFromString(await f.text(),'text/xml');let n=0;for(const w of X.getElementsByTagNameNS('*','wpt')){const c=[+w.getAttribute('lon'),+w.getAttribute('lat')],v=t=>w.getElementsByTagNameNS('*',t)[0]?.textContent.trim()||'',nm=v('name')||'Σημείο';if(!(Math.abs(c[0])<=180&&Math.abs(c[1])<=90)||!w.hasAttribute('lat')||mine.some(p=>p.n===nm&&dist(p.c,c)<15))continue;let ob;if(v('type')==='ob')try{const q=JSON.parse(v('cmt'));ob={};for(const k of['h','w','l','m'])if(q[k]>0)ob[k]=+q[k];if(q.block===true)ob.block=true;if(q.x>0)ob.x=+q.x;if(!Object.keys(ob).length)ob=undefined}catch{}
     mine.push({id:Date.now().toString(36)+n,n:nm.slice(0,80),c,ob,k:ob?'ob':CAT[v('type')]?v('type'):'own',note:v('desc').slice(0,500)});n++}
   if(n)saveMine();say(n?`Προστέθηκαν ${n} σημεία.`:'Δεν βρέθηκαν νέα σημεία στο αρχείο.')};
